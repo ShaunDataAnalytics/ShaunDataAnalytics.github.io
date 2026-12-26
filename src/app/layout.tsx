@@ -14,8 +14,33 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Shaun Lin | Data Analytics Engineer & Applied AI Systems",
-  description: "Portfolio of Shaun Lin — Data Analytics Engineering, Applied AI Systems, and Modern Data Pipelines.",
+  metadataBase: new URL("https://shaundataanalytics.github.io"),
+  title: "Shaun Lin | Data & Analytics Engineer · Applied AI Systems",
+  description:
+    "Portfolio of Shaun Lin — 0→1 Cloud Data Warehouses (Snowflake, BigQuery, dbt, Kimball Star Schema), CI/CD Data Quality, and GDG Cloud Boston 2nd-Place AI Incident Triage.",
+  openGraph: {
+    title: "Shaun Lin | Data & Analytics Engineer · Applied AI Systems",
+    description:
+      "5+ yrs DE/AE · MS Analytics (Georgia Tech) · 0→1 BigQuery & dbt Kimball Warehouses · GDG Cloud Boston 2nd Place (SentinelDesk AI).",
+    url: "https://shaundataanalytics.github.io/",
+    siteName: "Shaun Lin Portfolio",
+    images: [
+      {
+        url: "/images/og-card.png",
+        width: 1200,
+        height: 630,
+        alt: "Shaun Lin — Data & Analytics Engineer · Applied AI Systems",
+      },
+    ],
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Shaun Lin | Data & Analytics Engineer · Applied AI Systems",
+    description:
+      "0→1 Cloud Data Warehouses (Snowflake, BigQuery, dbt, Kimball) & Zero-Hallucination AI Incident Triage.",
+    images: ["/images/og-card.png"],
+  },
 };
 
 export default function RootLayout({

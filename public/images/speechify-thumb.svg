@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+  <defs>
+    <linearGradient id="spbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f111a"/>
+      <stop offset="100%" stop-color="#17252a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" fill="url(#spbg)"/>
+  <rect x="36" y="28" width="240" height="26" rx="13" fill="#14b8a6" fill-opacity="0.16" stroke="#2dd4bf" stroke-opacity="0.55"/>
+  <text x="50" y="45" fill="#2dd4bf" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">NEURAL AUDIO + ACTIVE RECALL</text>
+  <text x="36" y="88" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="22" font-weight="800">Speechify Socratic Sparring &amp; Karaoke Engine</text>
+
+  <rect x="36" y="138" width="218" height="118" rx="12" fill="#15202b" stroke="#2dd4bf" stroke-width="1.5"/>
+  <text x="54" y="164" fill="#2dd4bf" font-family="ui-monospace,monospace" font-size="11" font-weight="700">01 SYNTHESIS</text>
+  <text x="54" y="188" fill="#f1f5f9" font-family="system-ui,sans-serif" font-size="14" font-weight="700">Edge-TTS + ffmpeg</text>
+  <text x="54" y="210" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11.5">EN + ZH Neural Voices</text>
+  <text x="54" y="230" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11.5">Sentence Timestamps</text>
+
+  <path d="M254 197 L284 197" stroke="#2dd4bf" stroke-width="2.5"/>
+  <polygon points="282,191 292,197 282,203" fill="#2dd4bf"/>
+
+  <rect x="294" y="138" width="218" height="118" rx="12" fill="#15202b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="312" y="164" fill="#38bdf8" font-family="ui-monospace,monospace" font-size="11" font-weight="700">02 TELEPROMPTER</text>
+  <text x="312" y="188" fill="#f1f5f9" font-family="system-ui,sans-serif" font-size="14" font-weight="700">Web Audio Karaoke</text>
+  <text x="312" y="210" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11.5">0.8x–2.0x Speed Control</text>
+  <text x="312" y="230" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11.5">Zero-Lag Highlighting</text>
+
+  <path d="M512 197 L542 197" stroke="#38bdf8" stroke-width="2.5"/>
+  <polygon points="540,191 550,197 540,203" fill="#38bdf8"/>
+
+  <rect x="552" y="138" width="212" height="118" rx="12" fill="#1c1f33" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="570" y="164" fill="#a5b4fc" font-family="ui-monospace,monospace" font-size="11" font-weight="700">03 RETRIEVAL DRILL</text>
+  <text x="570" y="188" fill="#f1f5f9" font-family="system-ui,sans-serif" font-size="14" font-weight="700">60s Feynman Grill</text>
+  <text x="570" y="210" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11.5">Live Mic WPM Tracker</text>
+  <text x="570" y="230" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11.5">Auto Grill Me Toggle</text>
+
+  <rect x="36" y="294" width="728" height="86" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="64" y="328" fill="#2dd4bf" font-family="system-ui,sans-serif" font-size="24" font-weight="900">&lt; 15 ms</text>
+  <text x="64" y="352" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="11">CLIENT KARAOKE SYNC</text>
+  <line x1="296" y1="312" x2="296" y2="362" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="326" y="328" fill="#38bdf8" font-family="system-ui,sans-serif" font-size="24" font-weight="900">EN + ZH</text>
+  <text x="326" y="352" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="11">BILINGUAL NEURAL PIPELINE</text>
+  <line x1="552" y1="312" x2="552" y2="362" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="582" y="328" fill="#a5b4fc" font-family="system-ui,sans-serif" font-size="24" font-weight="900">100% Local</text>
+  <text x="582" y="352" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="11">OFFLINE-FIRST WEB AUDIO</text>
+</svg>

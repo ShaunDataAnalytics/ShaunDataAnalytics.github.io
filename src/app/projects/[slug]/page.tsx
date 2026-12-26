@@ -9,6 +9,7 @@ import {
   Github,
   KeyRound,
   Layers,
+  Scale,
   Sparkles,
   Table2,
   TrendingUp,
@@ -97,6 +98,16 @@ export default async function ProjectDetailPage({ params }: Props) {
               </a>
             )}
           </div>
+          {/* Architecture Diagram Banner */}
+          {project.thumbnail && (
+            <div className="mt-8 overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-950 shadow-lg dark:border-zinc-800">
+              <img
+                src={project.thumbnail}
+                alt={`${project.title} architecture diagram`}
+                className="w-full object-cover"
+              />
+            </div>
+          )}
         </header>
 
         {/* Tech Stack Badges */}
@@ -173,6 +184,34 @@ export default async function ProjectDetailPage({ params }: Props) {
                       {node.description}
                     </p>
                   </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* 2b. Architectural Trade-offs & Production Scars */}
+        {project.tradeoffs && project.tradeoffs.length > 0 && (
+          <section className="mb-14">
+            <h2 className="mb-6 text-2xl font-extrabold text-zinc-900 dark:text-zinc-100 flex items-center gap-2.5">
+              <Scale className="text-amber-500" size={24} />
+              Key Engineering Trade-offs &amp; Production Scars
+            </h2>
+            <div className="grid gap-4 md:grid-cols-2">
+              {project.tradeoffs.map((t, idx) => (
+                <div
+                  key={idx}
+                  className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900/60"
+                >
+                  <p className="text-sm font-extrabold text-zinc-900 dark:text-zinc-100 mb-2">
+                    {t.decision}
+                  </p>
+                  <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-2 leading-relaxed">
+                    <strong className="text-amber-600 dark:text-amber-400">Why:</strong> {t.why}
+                  </p>
+                  <p className="text-xs text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                    <strong className="text-emerald-600 dark:text-emerald-400">Outcome:</strong> {t.result}
+                  </p>
                 </div>
               ))}
             </div>
