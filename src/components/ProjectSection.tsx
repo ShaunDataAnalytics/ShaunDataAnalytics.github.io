@@ -51,7 +51,13 @@ export default function ProjectSection({
         </p>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-2">
+      <div
+        className={
+          visibleProjects.length === 1
+            ? "mx-auto grid max-w-3xl grid-cols-1 gap-6"
+            : "grid gap-6 sm:grid-cols-2 lg:grid-cols-2"
+        }
+      >
         {visibleProjects.map((project, index) => (
           <ProjectCard key={project.slug} project={project} index={index} />
         ))}

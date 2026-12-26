@@ -51,7 +51,7 @@ WHERE branch = 'main';`,
     columns: ["test_suite", "assertion", "status"],
     rows: [
       ["grain_purity", "fct_subscriptions unique(sub_sk)", "✓ PASS"],
-      ["key_reconciliation", "df_distinct_keys = sql_distinct_keys", "✓ PASS (100k+)"],
+      ["golden_fixtures", "duckdb 8-row edge-case suite", "✓ PASS (100%)"],
       ["citation_validator", "cited_tkt_ids ⊆ retrieved_precedents", "✓ PASS (0 hallu)"],
     ],
   },
