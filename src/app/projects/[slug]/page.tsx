@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import {
@@ -22,6 +23,18 @@ export async function generateStaticParams() {
   return projects.map((p) => ({
     slug: p.slug,
   }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const project = projects.find((p) => p.slug === slug);
+  if (!project) {
+    return { title: "Case study not found · Shaun Lin" };
+  }
+  return {
+    title: `${project.title} · Shaun Lin`,
+    description: project.description,
+  };
 }
 
 type Props = {
@@ -77,15 +90,21 @@ export default async function ProjectDetailPage({ params }: Props) {
 
           {/* Action CTAs */}
           <div className="flex flex-wrap items-center gap-4">
-            <a
-              href={project.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white"
-            >
-              <Github size={18} />
-              View Source Repository on GitHub
-            </a>
+            {project.repoUrl ? (
+              <a
+                href={project.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-white"
+              >
+                <Github size={18} />
+                View Source Repository on GitHub
+              </a>
+            ) : (
+              <p className="rounded-xl border border-zinc-200 bg-white px-4 py-2.5 text-sm font-semibold text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200">
+                {project.repoNote ?? "Source stays private. This page is the public case study."}
+              </p>
+            )}
             {project.demoUrl && (
               <a
                 href={project.demoUrl}

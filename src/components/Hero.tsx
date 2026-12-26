@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { motion } from "framer-motion";
 import { ArrowDown, Award, Database, FileText, Github, Linkedin, Mail, Play } from "lucide-react";
 
 type WorksheetTab = {
@@ -37,7 +36,7 @@ ORDER BY impact_rank ASC;`,
     rows: [
       ["NAAAP Boston (0→1 DW)", "BigQuery + dbt Kimball", "12+ hrs/wk saved · 10× vol"],
       ["SentinelDesk AI", "Go PII + DistilBERT + Redis", "🏆 2nd Place · 100% cited"],
-      ["ASA (Snowflake/dbt)", "Partitioning + SQL Tuning", "-20% build · +30% speed"],
+      ["ASA (Snowflake/dbt)", "dbt marts + SQL tuning", "8–10 min → <15 sec"],
     ],
   },
   {
@@ -72,14 +71,9 @@ export default function Hero() {
   const activeTab = worksheetTabs.find((t) => t.id === activeTabId) ?? worksheetTabs[0];
 
   return (
-    <motion.section
-      initial={{ opacity: 0, y: 18 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="relative grid items-center gap-10 pt-10 pb-14 lg:grid-cols-12"
-    >
+    <section className="relative grid min-w-0 items-center gap-10 pt-10 pb-14 lg:grid-cols-12">
       {/* Left Column: Thesis H1 + Identity + CTAs */}
-      <div className="text-left lg:col-span-6">
+      <div className="min-w-0 text-left lg:col-span-6">
         <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1 text-xs font-bold text-cyan-700 dark:text-cyan-400">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
@@ -89,6 +83,9 @@ export default function Hero() {
         </div>
 
         {/* Thesis H1 (Wen Yuan Pattern) */}
+        <p className="mb-2 text-sm font-bold uppercase tracking-[0.14em] text-cyan-700 dark:text-cyan-400">
+          Data &amp; Analytics Engineer
+        </p>
         <h1 className="mb-4 text-3xl font-black tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-5xl leading-[1.08]">
           I build data warehouses &amp; AI pipelines that{" "}
           <span className="text-cyan-600 dark:text-cyan-400">prove their numbers.</span>
@@ -120,11 +117,12 @@ export default function Hero() {
             0→1 Cloud DW
           </a>
           <a
-            href="mailto:shouyuanlin@gmail.com?subject=Resume%20Request%20%26%20Intro%20%E2%80%94%20Shaun%20Lin"
+            href="/Shaun Lin - Data Analytics Engineer Resume.pdf"
+            download="Shaun Lin - Data Analytics Engineer Resume.pdf"
             className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white/90 px-4 py-2.5 text-sm font-bold text-zinc-800 shadow-xs transition-all hover:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-900/80 dark:text-zinc-200 dark:hover:border-zinc-600"
           >
             <FileText size={15} />
-            Request Resume
+            Download Resume
           </a>
         </div>
 
@@ -154,7 +152,7 @@ export default function Hero() {
       </div>
 
       {/* Right Column: Interactive SQL/dbt Worksheet (David Merilus Pattern) */}
-      <div className="lg:col-span-6">
+      <div className="min-w-0 lg:col-span-6">
         <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 text-left shadow-2xl">
           {/* Worksheet Top Chrome */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 bg-zinc-900/90 px-4 py-2.5">
@@ -188,7 +186,7 @@ export default function Hero() {
           <div className="bg-zinc-950/90 px-4 py-3">
             <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-zinc-500">
               <span>Query Output ({activeTab.rows.length} rows)</span>
-              <span className="text-emerald-400">0.04s · verified</span>
+              <span className="text-emerald-400">static proof table</span>
             </div>
             <div className="overflow-x-auto rounded-lg border border-zinc-800/80">
               <table className="w-full text-left font-mono text-[11px]">
@@ -226,6 +224,6 @@ export default function Hero() {
           </div>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }

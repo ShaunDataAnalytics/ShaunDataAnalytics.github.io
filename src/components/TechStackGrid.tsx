@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { ArrowUpRight, Cpu, Database, ShieldCheck, Workflow } from "lucide-react";
-import { motion } from "framer-motion";
 
 const skillProofRows = [
   {
@@ -11,8 +10,8 @@ const skillProofRows = [
     accent: "text-indigo-600 dark:text-indigo-400",
     skills: ["Snowflake", "BigQuery", "DuckDB", "Kimball Star Schema", "SCD Type 2"],
     whereUsed: "NAAAP Boston (0→1 DW) & American Student Assistance",
-    proofLink: "/projects/naaap-boston-dw",
-    outcome: "Reclaimed 12+ hrs/wk of manual CSV ops, cut dbt build time 20%, accelerated Snowflake queries 30%.",
+    proofLink: "/projects/asa-snowflake-dbt",
+    outcome: "ASA dashboards: 8–10 min → <15 sec. NAAAP: 12+ hrs/wk manual CSV ops reclaimed.",
   },
   {
     pillar: "Transformations, SQL Tuning & Data Quality",
@@ -21,7 +20,7 @@ const skillProofRows = [
     skills: ["dbt Core / Cloud", "SQL Optimization", "Data Contracts", "GitHub CI/CD Tests", "DuckDB"],
     whereUsed: "Kafene & NAAAP Boston",
     proofLink: "/projects/naaap-boston-dw",
-    outcome: "Shifted SQL/Python constraint checks into GitHub CI/CD and built DuckDB golden edge-case test fixtures.",
+    outcome: "Kafene CI/CD checks blocked 90% of corrupted records. NAAAP added DuckDB golden edge-case fixtures.",
   },
   {
     pillar: "Orchestration, APIs & Analytics Delivery",
@@ -45,12 +44,8 @@ const skillProofRows = [
 
 export default function TechStackGrid() {
   return (
-    <motion.section
+    <section
       id="stack"
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
       className="py-16 scroll-mt-24 border-t border-zinc-200/80 dark:border-zinc-800/80"
     >
       <div className="mb-10 text-center">
@@ -66,13 +61,9 @@ export default function TechStackGrid() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        {skillProofRows.map(({ pillar, icon: Icon, accent, skills, whereUsed, proofLink, outcome }, i) => (
-          <motion.div
+        {skillProofRows.map(({ pillar, icon: Icon, accent, skills, whereUsed, proofLink, outcome }) => (
+          <div
             key={pillar}
-            initial={{ opacity: 0, y: 12 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.05, duration: 0.3 }}
             className="flex flex-col justify-between rounded-2xl border border-zinc-200/90 bg-white/90 p-5 shadow-xs backdrop-blur-sm transition-all hover:border-cyan-500/40 hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900/75"
           >
             <div>
@@ -114,9 +105,9 @@ export default function TechStackGrid() {
                 {outcome}
               </p>
             </div>
-          </motion.div>
+          </div>
         ))}
       </div>
-    </motion.section>
+    </section>
   );
 }

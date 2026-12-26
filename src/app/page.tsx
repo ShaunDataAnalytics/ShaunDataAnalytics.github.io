@@ -6,7 +6,8 @@ import RecruiterFaq from "@/components/RecruiterFaq";
 import ProjectSection from "@/components/ProjectSection";
 import { projects } from "@/data";
 
-async function fetchStars(repoUrl: string): Promise<number | null> {
+async function fetchStars(repoUrl?: string): Promise<number | null> {
+  if (!repoUrl) return null;
   const match = repoUrl.match(/github\.com\/([^/]+)\/([^/]+?)(?:\/|$)/);
   if (!match) return null;
   const [, owner, repo] = match;
@@ -51,7 +52,7 @@ export default async function Home() {
           badge="Flagship Proof-of-Work · Analytics Engineering"
           badgeColor="indigo"
           title="📊 Data & Analytics Engineering Systems"
-          description="0→1 cloud data warehouses (BigQuery, dbt, Kimball Star Schema), Open Data Contracts, and automated two-way ETL integrity audits."
+          description="Paid Snowflake + dbt work at ASA, plus NAAAP Boston's 0→1 BigQuery warehouse, Open Data Contracts, and board-level KPI models."
           projects={dataProjects}
           initialCount={2}
         />
@@ -78,7 +79,25 @@ export default async function Home() {
       </main>
 
       <footer className="border-t border-zinc-200 py-8 text-center text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
-        © {new Date().getFullYear()} Shaun Lin • Boston, MA (US Remote) • Built with Next.js &amp; GitHub Pages
+        <p>© {new Date().getFullYear()} Shaun Lin • Quincy / Boston, MA (US Remote)</p>
+        <p className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+          <a
+            className="font-semibold text-cyan-700 hover:underline dark:text-cyan-400"
+            href="/Shaun Lin - Data Analytics Engineer Resume.pdf"
+            download="Shaun Lin - Data Analytics Engineer Resume.pdf"
+          >
+            Download Resume
+          </a>
+          <a className="hover:underline" href="mailto:shouyuanlin@gmail.com">
+            shouyuanlin@gmail.com
+          </a>
+          <a className="hover:underline" href="https://www.linkedin.com/in/shaundataanalytics/" target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+          <a className="hover:underline" href="https://github.com/ShaunDataAnalytics" target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+        </p>
       </footer>
     </div>
   );

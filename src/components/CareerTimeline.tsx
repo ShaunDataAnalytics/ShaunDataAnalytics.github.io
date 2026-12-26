@@ -51,9 +51,9 @@ const milestones: Milestone[] = [
     category: "de",
     type: "work",
     bullets: [
-      "Optimized 10+ dbt models and Snowflake table structures, reducing average model build time by 20% and accelerating query retrieval by 30%.",
-      "Orchestrated integration of 10+ disparate data sources through automated pipelines, establishing a unified analytical source of truth.",
-      "Engineered dimensional data models and wrote performance-tuned SQL for executive Tableau reporting."
+      "Re-architected 3-tier dbt marts and partitioned Snowflake tables, cutting daily ELT runtime 20% and query latency from 8–10 minutes to under 15 seconds.",
+      "Standardized 10+ operational and education sources into dbt semantic models, cutting ad-hoc query tickets by 80%.",
+      "Implemented column-level masking for sensitive student PII and wrote performance-tuned SQL for executive Tableau reporting."
     ],
     skills: ["Snowflake", "dbt", "SQL Optimization", "Tableau", "ETL Pipelines"]
   },
@@ -65,9 +65,9 @@ const milestones: Milestone[] = [
     category: "dq",
     type: "work",
     bullets: [
-      "Shifted data quality left into GitHub CI/CD using automated Python & SQL validation checks to block corrupted records before merge.",
+      "Shifted data quality left into GitHub CI/CD using automated Python & SQL validation checks, blocking 90% of corrupted records before merge.",
       "Expanded automated test coverage across transactional underwriting tables and committed versioned SQL checks.",
-      "Authored comprehensive Data Dictionary and relational Entity-Relationship Diagrams (ERDs)."
+      "Authored Data Dictionary and ERDs, decreasing cross-departmental bug reports by 30%."
     ],
     skills: ["Python", "SQL", "Data Quality", "CI/CD Tests", "ERD Modeling"]
   },
@@ -144,7 +144,7 @@ export default function CareerTimeline() {
         {/* Filter Buttons */}
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           {[
-            { id: "all", label: "Core DE/AE (2022–Present)" },
+            { id: "all", label: "Recent roles" },
             { id: "de", label: "Data Engineering" },
             { id: "dq", label: "Data Quality & Analytics" },
             { id: "edu", label: "Education & Degrees" },
@@ -171,10 +171,6 @@ export default function CareerTimeline() {
             <motion.div
               key={item.id}
               layout
-              initial={{ opacity: 0, x: -16 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -16 }}
-              transition={{ duration: 0.25, delay: idx * 0.04 }}
               className="relative group"
             >
               <div className="absolute -left-[31px] sm:-left-[39px] top-1.5 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-cyan-600 text-white shadow-md dark:border-zinc-950 dark:bg-cyan-500">

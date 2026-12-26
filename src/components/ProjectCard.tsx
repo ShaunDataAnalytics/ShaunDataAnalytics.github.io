@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { ArrowRight, Database, ExternalLink, Github, Star } from "lucide-react";
 import Link from "next/link";
 import type { Project } from "@/data";
@@ -10,7 +9,7 @@ type ProjectCardProps = {
   index: number;
 };
 
-export default function ProjectCard({ project, index }: ProjectCardProps) {
+export default function ProjectCard({ project }: ProjectCardProps) {
   const caseStudyLink = (
     <Link
       href={`/projects/${project.slug}`}
@@ -35,7 +34,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
       </a>
     ) : null;
 
-  const githubLink = (
+  const githubLink = project.repoUrl ? (
     <a
       href={project.repoUrl}
       target="_blank"
@@ -46,16 +45,14 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
     >
       <Github size={17} />
     </a>
+  ) : (
+    <span className="max-w-[11rem] text-right text-[10px] font-semibold uppercase tracking-wide text-zinc-400">
+      No public repo
+    </span>
   );
 
   return (
-    <motion.article
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.35, delay: index * 0.08 }}
-      className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200/90 bg-white/95 shadow-sm backdrop-blur-md transition-all hover:-translate-y-1 hover:border-cyan-500/40 hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900/75 dark:hover:border-cyan-500/40"
-    >
+    <article className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-200/90 bg-white/95 shadow-sm backdrop-blur-md transition-all hover:-translate-y-1 hover:border-cyan-500/40 hover:shadow-xl dark:border-zinc-800 dark:bg-zinc-900/75 dark:hover:border-cyan-500/40">
       <div>
         {/* Architecture Thumbnail Banner */}
         {project.thumbnail && (
@@ -154,6 +151,6 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
         </div>
         {githubLink}
       </div>
-    </motion.article>
+    </article>
   );
 }

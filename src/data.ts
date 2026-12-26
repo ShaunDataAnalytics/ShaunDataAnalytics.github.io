@@ -46,7 +46,8 @@ export type Project = {
   thumbnail?: string;
   badge?: string;
   tech: string[];
-  repoUrl: string;
+  repoUrl?: string;
+  repoNote?: string;
   demoUrl?: string;
   category: "AI Systems" | "Machine Learning" | "Data Analytics" | "Web App" | "Productivity";
   projectGroup?: "ai" | "data";
@@ -76,7 +77,7 @@ export const projects: Project[] = [
     thumbnail: "/images/naaap-dw-thumb.svg",
     badge: "0→1 Production DW",
     tech: ["BigQuery", "dbt", "Kimball Star Schema", "Airflow", "DuckDB", "Python", "Data Contracts", "Power BI / Looker"],
-    repoUrl: "https://github.com/ShaunDataAnalytics",
+    repoNote: "Private production warehouse. Case study uses sanitized models, grain, and SQL.",
     category: "Data Analytics",
     projectGroup: "data",
     featured: true,
@@ -237,6 +238,99 @@ SELECT * FROM standardized;`,
   },
 
   {
+    slug: "asa-snowflake-dbt",
+    title: "Snowflake + dbt Marts That Cut Executive Query Latency from 8–10 Minutes to Under 15 Seconds",
+    subtitle: "American Student Assistance · Layered Snowflake warehouse, 3-tier dbt marts, PII masking & Tableau delivery",
+    description:
+      "Re-architected ASA's Snowflake warehouse and dbt marts so executive dashboards moved from 8–10 minute waits to under 15 seconds, while column-level masking kept student PII out of analyst views.",
+    thumbnail: "/images/asa-snowflake-thumb.svg",
+    badge: "Paid Production AE",
+    tech: ["Snowflake", "dbt", "SQL Optimization", "Tableau", "PII Masking", "Python", "ELT Pipelines"],
+    repoNote: "Employer production warehouse. Architecture and outcomes below are from the live resume and ASA project record.",
+    category: "Data Analytics",
+    projectGroup: "data",
+    featured: true,
+    quickHighlights: [
+      "Cut core dashboard query latency from 8–10 minutes to under 15 seconds for executive morning reporting",
+      "Reduced daily ELT / dbt build runtime by 20% through mart redesign and Snowflake table partitioning",
+      "Standardized 10+ operational and education sources into dbt semantic models and cut ad-hoc query tickets by 80%",
+      "Implemented column-level masking for sensitive student PII and audited a 3rd-party vendor with negative ROI",
+    ],
+    metrics: [
+      { label: "Query Latency", value: "< 15 sec", change: "From 8–10 min" },
+      { label: "ELT Runtime", value: "-20%", change: "Daily builds" },
+      { label: "Ad-hoc Tickets", value: "-80%", change: "Trusted marts" },
+      { label: "PII Control", value: "Column masking", change: "Student fields" },
+    ],
+    problemStatement:
+      "ASA analysts and executives depended on Snowflake reporting tables that mixed raw and modeled data. Core dashboards took 8–10 minutes to load, ad-hoc SQL tickets piled up, and sensitive student fields were reachable from analyst roles. The warehouse needed layered environments, tested dbt marts, and masking policies before morning reporting could be trusted.",
+    architectureFlow: [
+      { step: "01", title: "Source Landing", tool: "Fivetran / ODS", description: "Landed 10+ operational, education, GA4, Salesforce, and Postgres sources into Snowflake ODS." },
+      { step: "02", title: "dbt Staging & Marts", tool: "dbt Core", description: "Replaced ad-hoc SQL with 3-tier staging, mart, and reporting models plus tests and documentation." },
+      { step: "03", title: "Warehouse Tuning", tool: "Snowflake", description: "Partitioned high-volume tables and clustered reporting paths used by executive Tableau extracts." },
+      { step: "04", title: "PII Governance", tool: "Masking policies", description: "Applied column-level masking so privileged roles saw raw values and analyst roles saw masked student fields." },
+      { step: "05", title: "Executive Delivery", tool: "Tableau / RPT", description: "Served Tableau from the reporting layer so morning dashboards returned in under 15 seconds." },
+    ],
+    tradeoffs: [
+      {
+        decision: "Layered ODS / STG / DWH / RPT environments instead of one mixed warehouse",
+        why: "Legacy load and reporting objects lived together, which made access control and performance tuning unsafe.",
+        result: "Raw, transformed, mart, and reporting data had clear boundaries and safer role access.",
+      },
+      {
+        decision: "Version-controlled dbt marts instead of Fivetran-side transforms and one-off SQL",
+        why: "Transform logic was split across tools, with weak tests and no shared semantic models.",
+        result: "Analysts queried trusted marts; ad-hoc ticket volume fell about 80%.",
+      },
+      {
+        decision: "Column-level masking instead of copying PII into every reporting table",
+        why: "Student PII in raw schemas was reachable from analyst workflows and slowed dashboard scans.",
+        result: "Privileged roles kept raw access; broader roles consumed masked fields on modeled tables.",
+      },
+    ],
+    phases: [
+      {
+        phaseNumber: 1,
+        phaseName: "Snowflake Layering & Access Boundaries",
+        objective: "Separate raw landing, history, transforms, marts, and Tableau-ready reporting.",
+        tech: ["Snowflake", "RBAC", "ODS", "RPT"],
+        deliverables: [
+          "Mapped legacy load vs reporting objects onto ODS, DS, STG, DWH, and RPT environments.",
+          "Documented role hierarchy so reporting consumers stayed on the most restricted layer.",
+          "Supported DEV → UAT → PRD DDL and permission changes during the migration.",
+        ],
+      },
+      {
+        phaseNumber: 2,
+        phaseName: "dbt Mart Modernization & Query Tuning",
+        objective: "Make dbt the transformation layer and restore executive dashboard speed.",
+        tech: ["dbt", "SQL", "Snowflake", "Tableau"],
+        deliverables: [
+          "Re-architected 3-tier dbt marts and partitioned Snowflake tables used by morning reporting.",
+          "Cut daily ELT runtime by 20% and query latency from 8–10 minutes to under 15 seconds.",
+          "Standardized 10+ sources into dbt semantic models, reducing ad-hoc query tickets by 80%.",
+        ],
+      },
+      {
+        phaseNumber: 3,
+        phaseName: "PII Masking & Vendor ROI Audit",
+        objective: "Protect student data and stop spend on a vendor feed that did not pay back.",
+        tech: ["Snowflake masking", "PII", "Vendor audit"],
+        deliverables: [
+          "Implemented column-level masking policies for sensitive student PII.",
+          "Audited 3rd-party vendor data and documented negative ROI, avoiding recurring licensing spend.",
+        ],
+      },
+    ],
+    keyResults: [
+      "Executive dashboard query latency fell from 8–10 minutes to under 15 seconds.",
+      "Daily ELT / dbt build runtime dropped 20% after mart and table redesign.",
+      "Ad-hoc query tickets fell about 80% after trusted dbt semantic models shipped.",
+      "Student PII moved behind column-level masking policies on the Snowflake warehouse.",
+    ],
+  },
+
+  {
     slug: "sentineldesk",
     title: "Incident Triage That Refuses to Hallucinate a Citation",
     subtitle: "SentinelDesk · GDG Cloud Boston 2nd Place · Hybrid DistilBERT + Redis Vector & Go PII Gateway",
@@ -352,7 +446,7 @@ SELECT * FROM standardized;`,
     thumbnail: "/images/speechify-thumb.svg",
     badge: "Offline-First Audio Lab",
     tech: ["Python", "Edge-TTS", "Web Audio API", "JavaScript", "ffmpeg", "Active Recall"],
-    repoUrl: "https://github.com/ShaunDataAnalytics/ShaunDataAnalytics.github.io",
+    repoNote: "Static studio shipped with the portfolio. Open the live demo for the working player.",
     demoUrl: "https://shaundataanalytics.netlify.app/demos/speechify-socratic/",
     category: "AI Systems",
     projectGroup: "ai",

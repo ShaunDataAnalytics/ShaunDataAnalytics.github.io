@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d16"/>
+      <stop offset="100%" stop-color="#111b2e"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" fill="url(#bg)"/>
+  <g opacity="0.08" stroke="#94a3b8" stroke-width="1">
+    <line x1="0" y1="84" x2="800" y2="84"/><line x1="0" y1="168" x2="800" y2="168"/>
+    <line x1="0" y1="252" x2="800" y2="252"/><line x1="0" y1="336" x2="800" y2="336"/>
+    <line x1="160" y1="0" x2="160" y2="420"/><line x1="320" y1="0" x2="320" y2="420"/>
+    <line x1="480" y1="0" x2="480" y2="420"/><line x1="640" y1="0" x2="640" y2="420"/>
+  </g>
+  <rect x="36" y="28" width="248" height="26" rx="13" fill="#06b6d4" fill-opacity="0.16" stroke="#06b6d4" stroke-opacity="0.5"/>
+  <text x="50" y="45" fill="#22d3ee" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="700">ASA · SNOWFLAKE + DBT MARTS</text>
+  <text x="36" y="88" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="22" font-weight="800">Layered Snowflake warehouse for executive reporting</text>
+
+  <rect x="36" y="132" width="160" height="126" rx="12" fill="#162033" stroke="#334155" stroke-width="1.5"/>
+  <text x="52" y="158" fill="#38bdf8" font-family="ui-monospace,monospace" font-size="11" font-weight="700">01 INGEST</text>
+  <text x="52" y="182" fill="#f1f5f9" font-family="system-ui,sans-serif" font-size="14" font-weight="700">10+ sources</text>
+  <text x="52" y="204" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11.5">GA4 · Salesforce</text>
+  <text x="52" y="222" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11.5">Postgres · surveys</text>
+  <text x="52" y="242" fill="#64748b" font-family="ui-monospace,monospace" font-size="10">ODS landing</text>
+
+  <path d="M196 195 L224 195" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="222,189 232,195 222,201" fill="#22d3ee"/>
+
+  <rect x="234" y="132" width="166" height="126" rx="12" fill="#162033" stroke="#06b6d4" stroke-width="1.5"/>
+  <text x="250" y="158" fill="#22d3ee" font-family="ui-monospace,monospace" font-size="11" font-weight="700">02 DBT MARTS</text>
+  <text x="250" y="182" fill="#f1f5f9" font-family="system-ui,sans-serif" font-size="14" font-weight="700">STG → DWH → RPT</text>
+  <text x="250" y="204" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11.5">3-tier dbt models</text>
+  <text x="250" y="222" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11.5">Tests + docs</text>
+  <text x="250" y="242" fill="#34d399" font-family="ui-monospace,monospace" font-size="10">-20% ELT runtime</text>
+
+  <path d="M400 195 L428 195" stroke="#818cf8" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="426,189 436,195 426,201" fill="#818cf8"/>
+
+  <rect x="438" y="132" width="166" height="126" rx="12" fill="#1c1f3a" stroke="#6366f1" stroke-width="1.8"/>
+  <text x="454" y="158" fill="#a5b4fc" font-family="ui-monospace,monospace" font-size="11" font-weight="700">03 GOVERN</text>
+  <text x="454" y="182" fill="#f1f5f9" font-family="system-ui,sans-serif" font-size="14" font-weight="700">PII masking</text>
+  <text x="454" y="204" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="11">column policies</text>
+  <text x="454" y="222" fill="#cbd5e1" font-family="ui-monospace,monospace" font-size="11">role-gated views</text>
+  <text x="454" y="242" fill="#a5b4fc" font-family="ui-monospace,monospace" font-size="10">student data</text>
+
+  <path d="M604 195 L632 195" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/>
+  <polygon points="630,189 640,195 630,201" fill="#34d399"/>
+
+  <rect x="642" y="132" width="122" height="126" rx="12" fill="#122624" stroke="#10b981" stroke-width="1.5"/>
+  <text x="656" y="158" fill="#34d399" font-family="ui-monospace,monospace" font-size="11" font-weight="700">04 TABLEAU</text>
+  <text x="656" y="182" fill="#f1f5f9" font-family="system-ui,sans-serif" font-size="14" font-weight="700">Executives</text>
+  <text x="656" y="204" fill="#a7f3d0" font-family="system-ui,sans-serif" font-size="11.5">Morning reports</text>
+  <text x="656" y="222" fill="#a7f3d0" font-family="system-ui,sans-serif" font-size="11.5">RPT layer</text>
+  <text x="656" y="242" fill="#6ee7b7" font-family="ui-monospace,monospace" font-size="10">&lt; 15 sec</text>
+
+  <rect x="36" y="294" width="728" height="86" rx="12" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="64" y="328" fill="#22d3ee" font-family="system-ui,sans-serif" font-size="24" font-weight="900">8–10 min → &lt;15s</text>
+  <text x="64" y="352" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="11">QUERY LATENCY</text>
+
+  <line x1="318" y1="312" x2="318" y2="362" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="348" y="328" fill="#a5b4fc" font-family="system-ui,sans-serif" font-size="24" font-weight="900">-20% ELT</text>
+  <text x="348" y="352" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="11">DAILY BUILD TIME</text>
+
+  <line x1="540" y1="312" x2="540" y2="362" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="570" y="328" fill="#34d399" font-family="system-ui,sans-serif" font-size="24" font-weight="900">-80% tickets</text>
+  <text x="570" y="352" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="11">AD-HOC SQL REQUESTS</text>
+</svg>
