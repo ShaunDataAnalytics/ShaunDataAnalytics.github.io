@@ -2,6 +2,7 @@ import Hero from "@/components/Hero";
 import Navbar from "@/components/Navbar";
 import TechStackGrid from "@/components/TechStackGrid";
 import CareerTimeline from "@/components/CareerTimeline";
+import RecruiterFaq from "@/components/RecruiterFaq";
 import ProjectSection from "@/components/ProjectSection";
 import { projects } from "@/data";
 
@@ -71,6 +72,9 @@ export default async function Home() {
 
         {/* 4. COMPACT EXPERIENCE & IMPACT TIMELINE */}
         <CareerTimeline />
+
+        {/* 5. HIRING MANAGER QUICK FAQ */}
+        <RecruiterFaq />
       </main>
 
       <footer className="border-t border-zinc-200 py-8 text-center text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">

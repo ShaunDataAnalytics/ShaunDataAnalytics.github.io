@@ -69,8 +69,8 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "naaap-boston-dw",
-    title: "NAAAP Boston — 0→1 Cloud Data Warehouse & Subscription Mart",
-    subtitle: "Wix API → BigQuery → dbt Kimball Star Schema, Open Data Contracts & Executive Renewal BI",
+    title: "The 0→1 Cloud Warehouse That Reclaimed 12+ Volunteer Hours a Week",
+    subtitle: "NAAAP Boston · Wix API → BigQuery → dbt Kimball Star Schema, Open Data Contracts & Executive BI",
     description:
       "Architected and led NAAAP Boston's first production cloud data stack from scratch, replacing fragile 196-column SaaS CSV exports with incremental BigQuery + dbt Kimball models, Open Data Contracts, and board-level retention/revenue dashboards.",
     thumbnail: "/images/naaap-dw-thumb.svg",
@@ -238,8 +238,8 @@ SELECT * FROM standardized;`,
 
   {
     slug: "retail-supply-chain-pipeline",
-    title: "Retail & Supply Chain Intelligence Pipeline",
-    subtitle: "Local-First Automated ETL, Relational Star Schema & Two-Way SQL Integrity Engine",
+    title: "Olist ETL That Reconciles Every Key Before It Ships",
+    subtitle: "100,000+ Orders · Local-First SQLAlchemy 2.0, DuckDB Kimball Star Schema & Two-Way SQL Audit Engine",
     description:
       "Production-grade automated ETL pipeline modeling 100,000+ Brazilian e-commerce orders (Olist). Features strict SQLAlchemy 2.0 typing, automated two-way integrity reconciliation (DataFrame vs. SQL distinct keys), 7-table Kimball star schema, and analytical SQL audits.",
     thumbnail: "/images/retail-pipeline-thumb.svg",
@@ -395,8 +395,8 @@ LIMIT 5;`,
 
   {
     slug: "sentineldesk",
-    title: "SentinelDesk — AI Incident Triage & Automation Console",
-    subtitle: "GDG Cloud Boston 2nd Place · Multilingual Triage, PII Gateway & Precedent-Grounded Drafting",
+    title: "Incident Triage That Refuses to Hallucinate a Citation",
+    subtitle: "SentinelDesk · GDG Cloud Boston 2nd Place · Hybrid DistilBERT + Redis Vector & Go PII Gateway",
     description:
       "2nd Place winner at the GDG Cloud Boston × Northeastern Hackathon. Combines calibrated hybrid classifiers (DistilBERT + k-NN), Redis Vector precedent retrieval, Go PII sanitization, and AST citation validation to eliminate LLM hallucinations across 28,600+ multilingual tickets.",
     thumbnail: "/images/sentineldesk-thumb.svg",
@@ -502,8 +502,8 @@ LIMIT 5;`,
 
   {
     slug: "bilingual-neural-audiobook",
-    title: "Speechify Socratic Sparring Studio & Neural Audiobook",
-    subtitle: "Offline-First Neural TTS Pipeline, Synchronized Karaoke Teleprompter & 60s Feynman Oral Drills",
+    title: "Audio-First Study Workbench With 60s Active Recall",
+    subtitle: "Speechify Socratic Studio · Offline Edge-TTS Pipeline, <15ms Karaoke Sync & Feynman Oral Drills",
     description:
       "Audio-first active-recall workbench converting technical Markdown and EPUB texts into bilingual neural speech streams (Edge-TTS + ffmpeg) paired with sub-15ms karaoke sentence highlighting and 60-second Feynman oral drill recording.",
     thumbnail: "/images/speechify-thumb.svg",

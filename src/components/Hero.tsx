@@ -1,12 +1,60 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowDown, Award, Database, FileText, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowDown, Award, Database, FileText, Github, Linkedin, Mail, Play } from "lucide-react";
 
-const proofStats = [
-  { value: "5+ Yrs · GT MS", label: "Data & Analytics Engineering" },
-  { value: "🏆 2nd Place", label: "GDG Cloud Boston AI Hackathon" },
-  { value: "12+ hrs/wk", label: "Manual Ops Reclaimed (0→1 DW)" },
+type WorksheetTab = {
+  id: string;
+  filename: string;
+  engine: string;
+  sql: string;
+  columns: string[];
+  rows: string[][];
+};
+
+const worksheetTabs: WorksheetTab[] = [
+  {
+    id: "profile",
+    filename: "profile.sql",
+    engine: "bigquery · prod",
+    sql: `SELECT name, role, location, stack, status
+FROM portfolio.shaun_lin
+WHERE ready_to_ship = TRUE;`,
+    columns: ["name", "role", "location", "status"],
+    rows: [
+      ["Shaun Lin", "Data & Analytics Engineer", "Boston, MA · US Remote", "5+ yrs · GT MS Analytics"],
+    ],
+  },
+  {
+    id: "impact",
+    filename: "impact_kpis.sql",
+    engine: "snowflake · mart_impact",
+    sql: `SELECT project, primary_lever, verified_outcome
+FROM mart_career_proof
+ORDER BY impact_rank ASC;`,
+    columns: ["project", "primary_lever", "verified_outcome"],
+    rows: [
+      ["NAAAP Boston (0→1 DW)", "BigQuery + dbt Kimball", "12+ hrs/wk saved · 10× vol"],
+      ["SentinelDesk AI", "Go PII + DistilBERT + Redis", "🏆 2nd Place · 100% cited"],
+      ["ASA (Snowflake/dbt)", "Partitioning + SQL Tuning", "-20% build · +30% speed"],
+    ],
+  },
+  {
+    id: "tests",
+    filename: "dbt_tests.sql",
+    engine: "duckdb · ci_gate",
+    sql: `-- Shift-left CI gate: zero silent broken dashboards
+SELECT test_suite, assertion, status
+FROM ci_data_contracts
+WHERE branch = 'main';`,
+    columns: ["test_suite", "assertion", "status"],
+    rows: [
+      ["grain_purity", "fct_subscriptions unique(sub_sk)", "✓ PASS"],
+      ["key_reconciliation", "df_distinct_keys = sql_distinct_keys", "✓ PASS (100k+)"],
+      ["citation_validator", "cited_tkt_ids ⊆ retrieved_precedents", "✓ PASS (0 hallu)"],
+    ],
+  },
 ];
 
 const socialLinks = [
@@ -20,110 +68,163 @@ const socialLinks = [
 ];
 
 export default function Hero() {
+  const [activeTabId, setActiveTabId] = useState<string>("impact");
+  const activeTab = worksheetTabs.find((t) => t.id === activeTabId) ?? worksheetTabs[0];
+
   return (
     <motion.section
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5 }}
-      className="relative flex flex-col items-center justify-center pt-12 pb-12 text-center"
+      className="relative grid items-center gap-10 pt-10 pb-14 lg:grid-cols-12"
     >
-      {/* Positioning Pill */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.94 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 0.15 }}
-        className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-1.5 text-xs font-bold text-cyan-600 dark:text-cyan-400"
-      >
-        <span className="relative flex h-2 w-2">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
-        </span>
-        Data &amp; Analytics Engineer · Boston, MA (US Remote)
-      </motion.div>
+      {/* Left Column: Thesis H1 + Identity + CTAs */}
+      <div className="text-left lg:col-span-6">
+        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-1 text-xs font-bold text-cyan-700 dark:text-cyan-400">
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+          </span>
+          Shaun Lin · Boston, MA (US Remote)
+        </div>
 
-      {/* Main Headline */}
-      <h1 className="mb-4 text-4xl font-black tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-6xl">
-        Shaun Lin
-      </h1>
+        {/* Thesis H1 (Wen Yuan Pattern) */}
+        <h1 className="mb-4 text-3xl font-black tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-5xl leading-[1.08]">
+          I build data warehouses &amp; AI pipelines that{" "}
+          <span className="text-cyan-600 dark:text-cyan-400">prove their numbers.</span>
+        </h1>
 
-      {/* Subtitle */}
-      <p className="mb-7 max-w-2xl text-base text-zinc-600 dark:text-zinc-300 sm:text-lg leading-relaxed">
-        Turning messy raw SaaS &amp; event data into tested{" "}
-        <span className="font-semibold text-zinc-900 dark:text-zinc-100">
-          Snowflake, BigQuery &amp; dbt Kimball warehouses
-        </span>{" "}
-        and zero-hallucination AI incident pipelines.
-      </p>
+        <p className="mb-6 text-base text-zinc-600 dark:text-zinc-300 leading-relaxed">
+          I&apos;m <strong className="text-zinc-900 dark:text-zinc-100">Shaun Lin</strong>, a Data &amp; Analytics Engineer
+          (5+ yrs, Georgia Tech MS Analytics). I turn messy SaaS and event data into tested{" "}
+          <span className="font-semibold text-zinc-800 dark:text-zinc-100">
+            Snowflake, BigQuery &amp; dbt Kimball models
+          </span>{" "}
+          and zero-hallucination AI triage systems.
+        </p>
 
-      {/* 3-Metric Proof Strip */}
-      <div className="mb-8 grid w-full max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3">
-        {proofStats.map((stat) => (
-          <div
-            key={stat.label}
-            className="rounded-xl border border-zinc-200/80 bg-white/80 px-4 py-3 shadow-xs backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900/70"
+        {/* Primary CTA Buttons */}
+        <div className="mb-6 flex flex-wrap items-center gap-3">
+          <a
+            href="#projects"
+            className="inline-flex items-center gap-2 rounded-xl bg-cyan-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-cyan-600/20 transition-all hover:bg-cyan-500 dark:bg-cyan-500 dark:hover:bg-cyan-400"
           >
-            <p className="text-base font-extrabold text-cyan-600 dark:text-cyan-400">
-              {stat.value}
-            </p>
-            <p className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
-              {stat.label}
-            </p>
-          </div>
-        ))}
+            Explore Proof-of-Work
+            <ArrowDown size={15} />
+          </a>
+          <a
+            href="/projects/naaap-boston-dw"
+            className="inline-flex items-center gap-2 rounded-xl border border-indigo-500/30 bg-indigo-500/10 px-4 py-2.5 text-sm font-bold text-indigo-700 transition-all hover:bg-indigo-500/20 dark:text-indigo-300"
+          >
+            <Database size={15} />
+            0→1 Cloud DW
+          </a>
+          <a
+            href="mailto:shouyuanlin@gmail.com?subject=Resume%20Request%20%26%20Intro%20%E2%80%94%20Shaun%20Lin"
+            className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white/90 px-4 py-2.5 text-sm font-bold text-zinc-800 shadow-xs transition-all hover:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-900/80 dark:text-zinc-200 dark:hover:border-zinc-600"
+          >
+            <FileText size={15} />
+            Request Resume
+          </a>
+        </div>
+
+        {/* Labeled Social + Award Links */}
+        <div className="flex flex-wrap items-center gap-2.5">
+          {socialLinks.map(({ href, icon: Icon, label }) => (
+            <a
+              key={label}
+              href={href}
+              target={href.startsWith("http") ? "_blank" : undefined}
+              rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+              aria-label={label}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-zinc-200 bg-white/75 px-3 py-1.5 text-xs font-semibold text-zinc-700 shadow-xs transition-all hover:border-cyan-500/50 hover:text-cyan-600 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-300 dark:hover:border-cyan-400/50 dark:hover:text-cyan-400"
+            >
+              <Icon size={14} />
+              <span>{label}</span>
+            </a>
+          ))}
+          <a
+            href="/projects/sentineldesk"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-700 transition-all hover:bg-amber-500/20 dark:text-amber-300"
+          >
+            <Award size={14} />
+            <span>🏆 GDG Cloud 2nd Place</span>
+          </a>
+        </div>
       </div>
 
-      {/* Primary CTA Buttons */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.3, duration: 0.45 }}
-        className="mb-7 flex flex-wrap items-center justify-center gap-3"
-      >
-        <a
-          href="#projects"
-          className="inline-flex items-center gap-2 rounded-xl bg-cyan-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-cyan-600/20 transition-all hover:bg-cyan-500 dark:bg-cyan-500 dark:hover:bg-cyan-400"
-        >
-          Explore Proof-of-Work
-          <ArrowDown size={15} />
-        </a>
-        <a
-          href="/projects/naaap-boston-dw"
-          className="inline-flex items-center gap-2 rounded-xl border border-indigo-500/30 bg-indigo-500/10 px-5 py-2.5 text-sm font-bold text-indigo-700 transition-all hover:bg-indigo-500/20 dark:text-indigo-300"
-        >
-          <Database size={15} />
-          0→1 Cloud DW Case Study
-        </a>
-        <a
-          href="mailto:shouyuanlin@gmail.com?subject=Resume%20Request%20%26%20Intro%20%E2%80%94%20Shaun%20Lin"
-          className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white/90 px-5 py-2.5 text-sm font-bold text-zinc-800 shadow-xs transition-all hover:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-900/80 dark:text-zinc-200 dark:hover:border-zinc-600"
-        >
-          <FileText size={15} />
-          Request Resume / Email
-        </a>
-      </motion.div>
+      {/* Right Column: Interactive SQL/dbt Worksheet (David Merilus Pattern) */}
+      <div className="lg:col-span-6">
+        <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950 text-left shadow-2xl">
+          {/* Worksheet Top Chrome */}
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 bg-zinc-900/90 px-4 py-2.5">
+            <div className="flex items-center gap-1.5">
+              {worksheetTabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTabId(tab.id)}
+                  className={`rounded-lg px-2.5 py-1 font-mono text-[11px] font-semibold transition-colors ${
+                    activeTab.id === tab.id
+                      ? "bg-cyan-500/20 text-cyan-300 ring-1 ring-cyan-500/40"
+                      : "text-zinc-400 hover:bg-zinc-800 hover:text-zinc-200"
+                  }`}
+                >
+                  {tab.filename}
+                </button>
+              ))}
+            </div>
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] text-emerald-400">
+              <Play size={10} className="fill-emerald-400" />
+              {activeTab.engine}
+            </span>
+          </div>
 
-      {/* Labeled Social Links */}
-      <div className="flex flex-wrap items-center justify-center gap-3">
-        {socialLinks.map(({ href, icon: Icon, label }) => (
-          <a
-            key={label}
-            href={href}
-            target={href.startsWith("http") ? "_blank" : undefined}
-            rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-            aria-label={label}
-            className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-white/70 px-3.5 py-2 text-xs font-semibold text-zinc-700 shadow-xs transition-all hover:border-cyan-500/50 hover:text-cyan-600 dark:border-zinc-800 dark:bg-zinc-900/60 dark:text-zinc-300 dark:hover:border-cyan-400/50 dark:hover:text-cyan-400"
-          >
-            <Icon size={15} />
-            <span>{label}</span>
-          </a>
-        ))}
-        <a
-          href="/projects/sentineldesk"
-          className="inline-flex items-center gap-1.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2 text-xs font-semibold text-amber-700 transition-all hover:bg-amber-500/20 dark:text-amber-300"
-        >
-          <Award size={15} />
-          <span>SentinelDesk AI</span>
-        </a>
+          {/* SQL Code Area */}
+          <div className="border-b border-zinc-800/90 px-4 py-3.5 font-mono text-xs leading-relaxed text-cyan-200">
+            <pre className="overflow-x-auto whitespace-pre-wrap">{activeTab.sql}</pre>
+          </div>
+
+          {/* Query Result Grid */}
+          <div className="bg-zinc-950/90 px-4 py-3">
+            <div className="mb-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-wider text-zinc-500">
+              <span>Query Output ({activeTab.rows.length} rows)</span>
+              <span className="text-emerald-400">0.04s · verified</span>
+            </div>
+            <div className="overflow-x-auto rounded-lg border border-zinc-800/80">
+              <table className="w-full text-left font-mono text-[11px]">
+                <thead>
+                  <tr className="border-b border-zinc-800 bg-zinc-900/70 text-zinc-400">
+                    {activeTab.columns.map((col) => (
+                      <th key={col} className="px-2.5 py-1.5 font-semibold">
+                        {col}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-zinc-800/60 text-zinc-200">
+                  {activeTab.rows.map((row, rIdx) => (
+                    <tr key={rIdx} className="hover:bg-zinc-900/50">
+                      {row.map((cell, cIdx) => (
+                        <td
+                          key={cIdx}
+                          className={`px-2.5 py-1.5 ${
+                            cIdx === row.length - 1
+                              ? "font-semibold text-emerald-300"
+                              : cIdx === 0
+                              ? "font-semibold text-zinc-100"
+                              : "text-zinc-300"
+                          }`}
+                        >
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
       </div>
     </motion.section>
   );
