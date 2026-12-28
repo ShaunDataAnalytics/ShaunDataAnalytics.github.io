@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+  <defs>
+    <linearGradient id="mbg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b101d"/>
+      <stop offset="100%" stop-color="#111d2b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" fill="url(#mbg)"/>
+  <rect x="36" y="28" width="318" height="26" rx="13" fill="#06b6d4" fill-opacity="0.16" stroke="#06b6d4" stroke-opacity="0.6"/>
+  <text x="50" y="45" fill="#22d3ee" font-family="ui-monospace,monospace" font-size="11.5" font-weight="700">INTERACTIVE GRAPH STUDIO · 1,100 ITEM IDS</text>
+  <text x="36" y="88" fill="#f8fafc" font-family="system-ui,sans-serif" font-size="22" font-weight="800">Spatial Metrics Studio — Unmasking the 51% Mirage</text>
+
+  <!-- 4 Pipeline Nodes -->
+  <rect x="36" y="132" width="160" height="126" rx="12" fill="#141a2b" stroke="#38bdf8" stroke-width="1.5"/>
+  <text x="52" y="158" fill="#38bdf8" font-family="ui-monospace,monospace" font-size="11" font-weight="700">ID JOIN &amp; COVERAGE</text>
+  <text x="52" y="182" fill="#f1f5f9" font-family="system-ui,sans-serif" font-size="14" font-weight="700">1,100 Unique IDs</text>
+  <text x="52" y="204" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11.5">900 Paired · 100+100</text>
+  <text x="52" y="222" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11.5">0 Serial Conflicts</text>
+  <text x="52" y="242" fill="#38bdf8" font-family="ui-monospace,monospace" font-size="10">90.0% Detection F1</text>
+
+  <path d="M196 195 L224 195" stroke="#38bdf8" stroke-width="2.5"/>
+  <polygon points="222,189 232,195 222,201" fill="#38bdf8"/>
+
+  <rect x="234" y="132" width="166" height="126" rx="12" fill="#141a2b" stroke="#2dd4bf" stroke-width="1.6"/>
+  <text x="250" y="158" fill="#2dd4bf" font-family="ui-monospace,monospace" font-size="11" font-weight="700">BFS GRAPH AUDIT</text>
+  <text x="250" y="182" fill="#f1f5f9" font-family="system-ui,sans-serif" font-size="14" font-weight="700">1-Hop &amp; Islands</text>
+  <text x="250" y="204" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11.5">Types 0–1: 100% 1-Hop</text>
+  <text x="250" y="222" fill="#94a3b8" font-family="system-ui,sans-serif" font-size="11.5">5 Real Hubs Mapped</text>
+  <text x="250" y="242" fill="#2dd4bf" font-family="ui-monospace,monospace" font-size="10">493 / 900 Within 1-Hop</text>
+
+  <path d="M400 195 L428 195" stroke="#2dd4bf" stroke-width="2.5"/>
+  <polygon points="426,189 436,195 426,201" fill="#2dd4bf"/>
+
+  <rect x="438" y="132" width="166" height="126" rx="12" fill="#23141f" stroke="#f43f5e" stroke-width="1.6"/>
+  <text x="454" y="158" fill="#fb7185" font-family="ui-monospace,monospace" font-size="11" font-weight="700">ROOT CAUSE ISOLATED</text>
+  <text x="454" y="182" fill="#f1f5f9" font-family="system-ui,sans-serif" font-size="14" font-weight="700">Type 2 Breakdown</text>
+  <text x="454" y="204" fill="#fda4af" font-family="system-ui,sans-serif" font-size="11.5">1.4% Exact · 4.9% 1-Hop</text>
+  <text x="454" y="222" fill="#fda4af" font-family="system-ui,sans-serif" font-size="11.5">97/100 Nodes Scattered</text>
+  <text x="454" y="242" fill="#fb7185" font-family="ui-monospace,monospace" font-size="10">95.7% of All Misses</text>
+
+  <path d="M604 195 L632 195" stroke="#34d399" stroke-width="2.5"/>
+  <polygon points="630,189 640,195 630,201" fill="#34d399"/>
+
+  <rect x="642" y="132" width="122" height="126" rx="12" fill="#11241f" stroke="#10b981" stroke-width="1.6"/>
+  <text x="656" y="158" fill="#34d399" font-family="ui-monospace,monospace" font-size="11" font-weight="700">SENSITIVITY</text>
+  <text x="656" y="182" fill="#f1f5f9" font-family="system-ui,sans-serif" font-size="14" font-weight="700">9-Rule Gate</text>
+  <text x="656" y="204" fill="#a7f3d0" font-family="system-ui,sans-serif" font-size="11.5">Fisher · Chi-Sq</text>
+  <text x="656" y="222" fill="#a7f3d0" font-family="system-ui,sans-serif" font-size="11.5">Null Controls</text>
+  <text x="656" y="242" fill="#6ee7b7" font-family="ui-monospace,monospace" font-size="10">Zero-Dep HTML</text>
+
+  <!-- Bottom KPI Bar -->
+  <rect x="36" y="294" width="728" height="86" rx="12" fill="#101522" stroke="#222b40" stroke-width="1.5"/>
+  <text x="64" y="328" fill="#38bdf8" font-family="system-ui,sans-serif" font-size="24" font-weight="900">0.976 AUC</text>
+  <text x="64" y="352" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="11">TYPE ATTRIBUTION POWER</text>
+
+  <line x1="264" y1="312" x2="264" y2="362" stroke="#222b40" stroke-width="1.5"/>
+  <text x="294" y="328" fill="#2dd4bf" font-family="system-ui,sans-serif" font-size="24" font-weight="900">100% vs 4.9%</text>
+  <text x="294" y="352" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="11">TYPES 0–1 VS TYPE 2 (1-HOP)</text>
+
+  <line x1="538" y1="312" x2="538" y2="362" stroke="#222b40" stroke-width="1.5"/>
+  <text x="568" y="328" fill="#fb7185" font-family="system-ui,sans-serif" font-size="24" font-weight="900">95.7% Share</text>
+  <text x="568" y="352" fill="#94a3b8" font-family="ui-monospace,monospace" font-size="11">MISSES IN ONE CLASS</text>
+</svg>

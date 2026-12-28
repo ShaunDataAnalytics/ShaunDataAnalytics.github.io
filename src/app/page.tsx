@@ -63,7 +63,7 @@ export default async function Home() {
           badge="Award-Winning AI Systems & Labs"
           badgeColor="cyan"
           title="🤖 Applied AI Systems & Interactive Demos"
-          description="Zero-hallucination incident triage with precedent citation gates (GDG Cloud Boston 2nd Place) and neural speech active-recall workbenches."
+          description="Zero-hallucination incident triage with precedent citation gates (GDG Cloud Boston 2nd Place) and an interactive 1,100-ID spatial graph evaluation workbench."
           projects={aiProjects}
           initialCount={2}
         />

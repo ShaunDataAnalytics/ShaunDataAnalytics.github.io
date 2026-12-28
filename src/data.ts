@@ -438,6 +438,113 @@ SELECT * FROM standardized;`,
   },
 
   {
+    slug: "spatial-metrics-audit",
+    title: "The 51% Accuracy Mirage: Forensic Spatial Graph Audit Across 1,100 Item IDs",
+    subtitle: "Spatial Metrics Studio · Zero-Dependency Interactive Graph Workbench, 9-Rule Sensitivity Audit & Root-Cause Attribution",
+    description:
+      "Interactive spatial evaluation workbench auditing 1,100 indoor-localization item IDs across disconnected floorplan graph components. Proves that a 51.0% blended exact score hides 100% 1-hop accuracy on Types 0–1 alongside a 95.7%-miss breakdown in Type 2 (AUC 0.976 attribution).",
+    thumbnail: "/images/spatial-metrics-thumb.svg",
+    badge: "Interactive Graph Studio",
+    tech: ["Python", "Graph BFS", "Statistical Testing", "HTML/SVG", "Data Quality", "Root-Cause Attribution"],
+    repoNote: "Zero-dependency interactive workbench deployed directly on this portfolio. Launch Live Demo to inspect every ID.",
+    demoUrl: "https://shaundataanalytics.github.io/demos/spatial-metrics-audit/",
+    category: "AI Systems",
+    projectGroup: "ai",
+    featured: true,
+    quickHighlights: [
+      "Decomposed a 51.0% blended accuracy headline into two regimes: Types 0–1 (100% within 1 graph hop) vs. Type 2 (1.4% exact, 4.9% 1-hop)",
+      "Isolated 95.7% of all exact localization misses into Type 2 (AUC 0.976 type-only attribution; 82.5% variance explained)",
+      "Built an interactive zero-dependency SVG graph explorer with instant 10-digit ID search, 3 Hero ID walkthroughs, and 6-tab statistical appendix",
+      "Validated robustness across 9 scoring rules (paired, outer-union, 2-hop, off-graph, and null controls) with Fisher's exact & chi-square tests",
+    ],
+    metrics: [
+      { label: "Attribution AUC", value: "0.976", change: "82.5% Variance" },
+      { label: "Types 0–1 (1-Hop)", value: "100.0%", change: "vs. 4.9% Type 2" },
+      { label: "Detection F1", value: "90.0%", change: "900 / 1,100 IDs" },
+      { label: "Miss Share (Type 2)", value: "95.7%", change: "Single Class" },
+    ],
+    problemStatement:
+      "Blended ML evaluation metrics routinely mask catastrophic slice failures. Across 1,000 predictions and 1,000 ground-truth labels (1,100 unique item IDs, 900 paired), a headline 51.0% exact match (54.8% within 1 graph hop) looked like uniform model mediocrity—until stratified graph forensics proved Types 0 and 1 were nearly production-ready while Type 2 scattered guesses across 97 of 100 nodes.",
+    architectureFlow: [
+      { step: "01", title: "ID Join & Schema Check", tool: "Python / Set Audit", description: "Joins 1,000 predictions against 1,000 labels (900 paired, 100 pred-only, 100 label-only; 90.0% Detection F1, 0 serial conflicts)." },
+      { step: "02", title: "Graph BFS & Component Map", tool: "Adjacency BFS", description: "Computes exact match, 1-hop neighbor slips, multi-hop tails, cross-island jumps, and off-graph coverage across 100 graph nodes." },
+      { step: "03", title: "Root-Cause Attribution", tool: "Stratified Stats", description: "Proves item type alone reaches 0.976 AUC for predicting misses; rules out row order, serial, and node degree via null controls." },
+      { step: "04", title: "9-Rule Sensitivity Gate", tool: "Fisher / Chi-Square", description: "Tests 9 denominator & radius definitions (exact, 1-hop, 2-hop, end-to-end, outer union) to confirm Type 2 fails under every rule." },
+      { step: "05", title: "Interactive Graph Workbench", tool: "Zero-Dep HTML/SVG", description: "Compiles all 1,100 IDs, 5 real hubs, 3 walkthrough examples, and 6 report tables into a fast standalone browser studio." },
+    ],
+    tradeoffs: [
+      {
+        decision: "Separate Detection F1 (90.0%) from Conditional Localization Accuracy (51.0%) instead of 1 Blended Number",
+        why: "Folding 100 unmatched labels into localization conflated item-detection drops (Type 2 dropped 12.8% vs. Type 0 7.2%) with coordinate errors.",
+        result: "Clear P0/P1/P2 engineering triage separating Type 2 localization failure from coverage gaps and off-graph map backfills.",
+      },
+      {
+        decision: "Interactive Per-ID Graph Explorer instead of Static Slide Screenshots",
+        why: "Stakeholders questioned whether relaxing the hop radius to 2 hops or checking specific outliers would change the conclusion.",
+        result: "Any reviewer can search any 10-digit ID (`/`), inspect its exact BFS path or cross-island jump, and verify all 9 sensitivity rules live.",
+      },
+    ],
+    phases: [
+      {
+        phaseNumber: 1,
+        phaseName: "Coverage, Schema & Off-Graph Integrity Audit",
+        objective: "Verify ID uniqueness, unmatched item asymmetry, and off-graph UUID behavior before scoring accuracy.",
+        tech: ["Python", "Set Operations", "Fisher's Exact Test"],
+        deliverables: [
+          "Confirmed 0 serial collisions across 1,100 unique IDs (9-digit serial join equals full 10-digit join; min Hamming distance 3).",
+          "Found every off-graph prediction is 100% exact for Types 0–1 (zero false alarms), while Type 2 never predicts an off-graph UUID.",
+          "Flagged asymmetric drop-out: Type 2 labels are missed nearly 2× as often as Type 0 (12.8% vs. 7.2%, p = 0.0049).",
+        ],
+      },
+      {
+        phaseNumber: 2,
+        phaseName: "Stratified Graph Forensics & 9-Rule Sensitivity Suite",
+        objective: "Measure exact, 1-hop, 2-hop, and cross-island failures across item types and verify statistical robustness.",
+        tech: ["Graph BFS", "Chi-Square", "ROC-AUC", "Null Controls"],
+        deliverables: [
+          "Proved Types 0–1 achieve 100% 1-hop accuracy while Type 2 scores 1.4% exact / 4.9% 1-hop—20.3 points below a single constant-hub guess.",
+          "Demonstrated relaxing tolerance from 1 hop to 2 hops adds only +0.67 pp because Type 2 guesses jump across disconnected graph components.",
+          "Verified zero leakage or drift across row order, serial number, and node degree null controls.",
+        ],
+      },
+      {
+        phaseNumber: 3,
+        phaseName: "Standalone Interactive Metrics Studio (Zero-Dep HTML/SVG)",
+        objective: "Deliver an inspectable browser workbench where engineers can verify every item ID, hotspot hub, and sensitivity rule live.",
+        tech: ["HTML5", "SVG", "Vanilla JS", "Keyboard Navigation"],
+        deliverables: [
+          "Engineered instant multi-ID/prefix search (`/`), dark/light modes, interactive SVG component map, and 3 guided Hero ID walkthroughs (A/B/C).",
+          "Embedded 6-tab statistical appendix covering Tests & Checks, Outcome & Attribution, Coverage & Schema, 5 Hotspots, Sensitivity A–I, and P0–P2 Action Plan.",
+        ],
+      },
+    ],
+    keyResults: [
+      "Unmasked a 51.0% blended accuracy mirage: Types 0–1 hit 100% within 1 graph hop while Type 2 accounted for 95.7% of all exact misses.",
+      "Established 0.976 type-only attribution AUC (82.5% variance explained) and confirmed Type 2 stays broken under all 9 scoring rules.",
+      "Shipped a 321 KB zero-dependency interactive graph studio letting reviewers inspect every single one of the 1,100 item IDs live in the browser.",
+    ],
+    codeSnippet: {
+      language: "python",
+      title: "Stratified Graph Evaluation — Separating Detection F1 from Conditional 1-Hop Accuracy",
+      code: `def evaluate_spatial_slice(preds: dict[str, str], labels: dict[str, str], adj: dict[str, set[str]]):
+    paired_ids = preds.keys() & labels.keys()
+    detection_f1 = (2 * len(paired_ids)) / (len(preds) + len(labels))
+
+    exact = sum(preds[i] == labels[i] for i in paired_ids)
+    one_hop = sum(
+        preds[i] == labels[i] or labels[i] in adj.get(preds[i], set())
+        for i in paired_ids
+    )
+    return {
+        "paired": len(paired_ids),
+        "detection_f1": round(detection_f1, 4),
+        "exact_rate": round(exact / len(paired_ids), 4),
+        "one_hop_rate": round(one_hop / len(paired_ids), 4),
+    }`,
+    },
+  },
+
+  {
     slug: "bilingual-neural-audiobook",
     title: "Audio-First Study Workbench With 60s Active Recall",
     subtitle: "Speechify Socratic Studio · Offline Edge-TTS Pipeline, <15ms Karaoke Sync & Feynman Oral Drills",
