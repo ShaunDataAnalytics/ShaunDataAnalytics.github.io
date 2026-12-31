@@ -6,11 +6,15 @@ import { ChevronDown, ChevronUp, HelpCircle } from "lucide-react";
 const faqs = [
   {
     q: "Where are you based, and what is your work authorization?",
-    a: "Based in Greater Boston (Quincy, MA) and open to US Remote or Boston hybrid roles. Fully US-authorized to work without sponsorship, and eligible for Military Spouse noncompetitive federal/MSEP hiring pathways (EO 13473).",
+    a: "Based in Quincy / Boston, MA (US Remote or Greater Boston hybrid). Fully US-authorized to work without sponsorship, and eligible for Military Spouse noncompetitive federal/MSEP hiring pathways (EO 13473).",
   },
   {
-    q: "What is your core production data stack?",
-    a: "Snowflake, BigQuery, dbt Core/Cloud, Kimball dimensional modeling (Star Schema, SCD Type 2, Dual-Track Facts), Python, Apache Airflow, DuckDB, SQL performance tuning, and GitHub CI/CD data quality tests—plus Vertex AI, Redis Vector, and Go for applied AI systems.",
+    q: "What have you been focused on since June 2024?",
+    a: "Completed my MS in Analytics at Georgia Tech (May 2025) and stepped in as Associate Director of Data Insights & Lead Analytics Engineer at NAAAP Boston (Jan 2025–Present), where I built the chapter's first BigQuery + dbt Kimball warehouse from scratch and lead a volunteer DE team with Kanban, Git PR reviews, and Open Data Contracts.",
+  },
+  {
+    q: "What is your core data and analytics stack?",
+    a: "Snowflake, BigQuery, dbt Core/Cloud, Kimball dimensional modeling (Star Schema, SCD Type 2, Dual-Track Facts), Python, DuckDB, Power BI, Looker Studio, Tableau, SQL performance tuning, and GitHub CI/CD data quality tests—plus Vertex AI, Redis Vector, and Go for applied AI demos.",
   },
   {
     q: "How do you prevent broken data from silently reaching executive dashboards?",
@@ -18,7 +22,7 @@ const faqs = [
   },
   {
     q: "Are you looking for full-time roles or short-term sprints?",
-    a: "Primarily targeting full-time Data Engineer, Analytics Engineer, and Applied AI Data roles—and selectively open to fixed-scope 2-week dbt/warehouse & KPI cleanup sprints for Seed–Series B teams.",
+    a: "Primarily targeting full-time Data Engineer, Analytics Engineer, and BI / Data Analytics Engineer roles—and selectively open to fixed-scope 2-week dbt/warehouse & KPI cleanup sprints for Seed–Series B teams.",
   },
 ];
 

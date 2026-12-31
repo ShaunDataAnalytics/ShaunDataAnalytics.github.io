@@ -66,7 +66,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           </Link>
         )}
 
-        <div className="p-6 pb-4">
+        <div className="p-4 pb-4 sm:p-6 sm:pb-4">
           {/* Top Header: Category, Award/Proof Badge & Stars */}
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-1.5">
@@ -144,8 +144,8 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       </div>
 
       {/* Action Footer */}
-      <div className="flex items-center justify-between border-t border-zinc-100 px-6 py-3.5 dark:border-zinc-800/80">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-100 px-4 py-3.5 dark:border-zinc-800/80 sm:px-6">
+        <div className="flex flex-wrap items-center gap-2">
           {liveDemoLink}
           {caseStudyLink}
         </div>

@@ -26,10 +26,10 @@ const milestones: Milestone[] = [
     type: "work",
     bullets: [
       "Built and led NAAAP Boston's data engineering team, driving data strategy and technical execution.",
-      "Owned design and deployment of the chapter's first end-to-end cloud stack (Airflow, BigQuery, dbt, Kimball Star Schema), reclaiming 12+ hrs/week of manual ops and enabling 10× data volume.",
+      "Owned design and deployment of the chapter's first end-to-end cloud stack (Python, BigQuery, dbt, Kimball Star Schema), reclaiming 12+ hrs/week of manual ops and enabling 10× data volume.",
       "Established Kanban workflows, Open Data Contracts, and dbt PR code reviews for volunteer engineers."
     ],
-    skills: ["Airflow", "BigQuery", "dbt", "Kimball", "Data Contracts"]
+    skills: ["BigQuery", "dbt", "Kimball", "Python", "Data Contracts"]
   },
   {
     id: "gatech",

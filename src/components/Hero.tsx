@@ -22,20 +22,20 @@ FROM portfolio.shaun_lin
 WHERE ready_to_ship = TRUE;`,
     columns: ["name", "role", "location", "status"],
     rows: [
-      ["Shaun Lin", "Data & Analytics Engineer", "Boston, MA · US Remote", "5+ yrs · GT MS Analytics"],
+      ["Shaun Lin", "Data & Analytics Engineer", "Quincy / Boston, MA (US Remote)", "5+ yrs · GT MS Analytics"],
     ],
   },
   {
     id: "impact",
     filename: "impact_kpis.sql",
     engine: "snowflake · mart_impact",
-    sql: `SELECT project, primary_lever, verified_outcome
+    sql: `SELECT project, primary_lever, measured_outcome
 FROM mart_career_proof
 ORDER BY impact_rank ASC;`,
-    columns: ["project", "primary_lever", "verified_outcome"],
+    columns: ["project", "primary_lever", "measured_outcome"],
     rows: [
       ["NAAAP Boston (0→1 DW)", "BigQuery + dbt Kimball", "12+ hrs/wk saved · 10× vol"],
-      ["SentinelDesk AI", "Go PII + DistilBERT + Redis", "🏆 2nd Place · 100% cited"],
+      ["SentinelDesk AI", "Go PII + DistilBERT + Redis", "2nd Place · citation-gated"],
       ["ASA (Snowflake/dbt)", "dbt marts + SQL tuning", "8–10 min → <15 sec"],
     ],
   },
@@ -43,15 +43,15 @@ ORDER BY impact_rank ASC;`,
     id: "tests",
     filename: "dbt_tests.sql",
     engine: "duckdb · ci_gate",
-    sql: `-- Shift-left CI gate: zero silent broken dashboards
+    sql: `-- Shift-left CI gate: catch broken dashboards before merge
 SELECT test_suite, assertion, status
 FROM ci_data_contracts
 WHERE branch = 'main';`,
     columns: ["test_suite", "assertion", "status"],
     rows: [
       ["grain_purity", "fct_subscriptions unique(sub_sk)", "✓ PASS"],
-      ["golden_fixtures", "duckdb 8-row edge-case suite", "✓ PASS (100%)"],
-      ["citation_validator", "cited_tkt_ids ⊆ retrieved_precedents", "✓ PASS (0 hallu)"],
+      ["golden_fixtures", "duckdb 8-row edge-case suite", "✓ PASS (8/8)"],
+      ["citation_validator", "cited_tkt_ids ⊆ retrieved_precedents", "✓ PASS (eval-gated)"],
     ],
   },
 ];
@@ -79,7 +79,7 @@ export default function Hero() {
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
           </span>
-          Shaun Lin · Boston, MA (US Remote)
+          Shaun Lin · Quincy / Boston, MA (US Remote)
         </div>
 
         {/* Thesis H1 (Wen Yuan Pattern) */}
@@ -97,7 +97,7 @@ export default function Hero() {
           <span className="font-semibold text-zinc-800 dark:text-zinc-100">
             Snowflake, BigQuery &amp; dbt Kimball models
           </span>{" "}
-          and zero-hallucination AI triage systems.
+          and citation-gated, eval-scored AI triage systems.
         </p>
 
         {/* Primary CTA Buttons */}
@@ -146,7 +146,7 @@ export default function Hero() {
             className="inline-flex items-center gap-1.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-700 transition-all hover:bg-amber-500/20 dark:text-amber-300"
           >
             <Award size={14} />
-            <span>🏆 GDG Cloud 2nd Place</span>
+            <span>GDG Cloud 2nd Place</span>
           </a>
         </div>
       </div>

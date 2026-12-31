@@ -37,10 +37,10 @@ export default async function Home() {
   const aiProjects = projectsWithStars.filter((p) => p.projectGroup === "ai");
 
   return (
-    <div className="relative min-h-screen bg-zinc-50 dark:bg-zinc-950">
+    <div className="relative min-h-screen overflow-x-hidden bg-zinc-50 dark:bg-zinc-950">
       <Navbar />
 
-      <main className="mx-auto max-w-6xl px-6 pb-24">
+      <main className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
         <Hero />
 
         {/* Proof-of-Work First: Flagship Projects Above the Fold */}
@@ -51,7 +51,7 @@ export default async function Home() {
           id="data-projects"
           badge="Flagship Proof-of-Work · Analytics Engineering"
           badgeColor="indigo"
-          title="📊 Data & Analytics Engineering Systems"
+          title="Data & Analytics Engineering Systems"
           description="Paid Snowflake + dbt work at ASA, plus NAAAP Boston's 0→1 BigQuery warehouse, Open Data Contracts, and board-level KPI models."
           projects={dataProjects}
           initialCount={2}
@@ -60,10 +60,10 @@ export default async function Home() {
         {/* 2. APPLIED AI SYSTEMS & INTERACTIVE DEMOS */}
         <ProjectSection
           id="ai-projects"
-          badge="Award-Winning AI Systems & Labs"
+          badge="Award-Winning AI Demos & Labs"
           badgeColor="cyan"
-          title="🤖 Applied AI Systems & Interactive Demos"
-          description="Zero-hallucination incident triage with precedent citation gates (GDG Cloud Boston 2nd Place) and an interactive 1,100-ID spatial graph evaluation workbench."
+          title="Applied AI Systems & Interactive Demos"
+          description="Citation-gated, eval-scored incident triage (GDG Cloud Boston 2nd Place) and an interactive 1,100-ID spatial graph evaluation workbench."
           projects={aiProjects}
           initialCount={2}
         />

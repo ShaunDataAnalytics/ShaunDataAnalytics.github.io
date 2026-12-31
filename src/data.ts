@@ -76,7 +76,7 @@ export const projects: Project[] = [
       "Architected and led NAAAP Boston's first production cloud data stack from scratch, replacing fragile 196-column SaaS CSV exports with incremental BigQuery + dbt Kimball models, Open Data Contracts, and board-level retention/revenue dashboards.",
     thumbnail: "/images/naaap-dw-thumb.svg",
     badge: "0→1 Production DW",
-    tech: ["BigQuery", "dbt", "Kimball Star Schema", "Airflow", "DuckDB", "Python", "Data Contracts", "Power BI / Looker"],
+    tech: ["BigQuery", "dbt", "Kimball Star Schema", "DuckDB", "Python", "Data Contracts", "Power BI", "Looker Studio"],
     repoNote: "Private production warehouse. Case study uses sanitized models, grain, and SQL.",
     category: "Data Analytics",
     projectGroup: "data",
@@ -96,7 +96,7 @@ export const projects: Project[] = [
     problemStatement:
       "As a 100% volunteer-run professional chapter, NAAAP Boston relied on manual 196-column Wix CSV exports with 46 horizontal renewal-cycle columns, legacy SilkStart backfills missing start dates, and drifting plan labels ('Volunteer' vs. 'Volunteer Membership'). Leadership had no trusted view of active headcount, first-year cohort retention, or upcoming renewals—spending 12+ hours weekly reconciling spreadsheets.",
     architectureFlow: [
-      { step: "01", title: "Wix API & Raw Landing", tool: "Python / Airflow", description: "Extracts Wix Subscriptions, Contacts, Events & Orders incrementally into raw BigQuery tables." },
+      { step: "01", title: "Wix API & Raw Landing", tool: "Python / Scheduled ELT", description: "Extracts Wix Subscriptions, Contacts, Events & Orders incrementally into raw BigQuery tables." },
       { step: "02", title: "Staging & Unnesting", tool: "dbt Incremental Views", description: "Standardizes plan names, casts SAFE.PARSE_DATETIME strings, and unnests 46 cycle columns into ARRAY<STRUCT>." },
       { step: "03", title: "Kimball Dimensions", tool: "BigQuery / dbt", description: "Builds conformed dim_contacts (SCD Type 2), dim_plans, dim_date spine, and dim_subscription_profile." },
       { step: "04", title: "Dual-Track Fact Layer", tool: "fct_subscriptions + fct_transaction", description: "Separates accumulating snapshot state (current status) from atomic billing-cycle ledger events." },
@@ -193,7 +193,7 @@ export const projects: Project[] = [
         phaseNumber: 3,
         phaseName: "Board Executive Dashboard Audit & PII Governance",
         objective: "Eliminate cross-page KPI discrepancies and separate member PII from board-level executive reporting.",
-        tech: ["Power BI", "Looker Studio", "DAX", "RBAC / RLS"],
+        tech: ["Power BI", "Looker Studio", "RBAC / RLS"],
         deliverables: [
           "Identified and resolved cumulative LTV vs. Annualized ARPU inflation and partial-year churn right-censoring bias.",
           "Designed dynamic 30-day renewal rescue queues gated to Membership Ops while keeping executive views 100% PII-free.",
@@ -335,9 +335,9 @@ SELECT * FROM standardized;`,
     title: "Incident Triage That Refuses to Hallucinate a Citation",
     subtitle: "SentinelDesk · GDG Cloud Boston 2nd Place · Hybrid DistilBERT + Redis Vector & Go PII Gateway",
     description:
-      "2nd Place winner at the GDG Cloud Boston × Northeastern Hackathon. Combines calibrated hybrid classifiers (DistilBERT + k-NN), Redis Vector precedent retrieval, Go PII sanitization, and AST citation validation to eliminate LLM hallucinations across 28,600+ multilingual tickets.",
+      "2nd Place winner at the GDG Cloud Boston × Northeastern Hackathon (shipped demo, eval-gated). Combines calibrated hybrid classifiers (DistilBERT + k-NN), Redis Vector precedent retrieval, Go PII sanitization, and citation validation across 28,600+ multilingual tickets.",
     thumbnail: "/images/sentineldesk-thumb.svg",
-    badge: "🏆 2nd Place · GDG Cloud Boston",
+    badge: "2nd Place · GDG Cloud Boston",
     tech: ["Python", "Go Gateway", "Vertex AI", "Redis Vector DB", "React 19", "PyTorch", "Tailwind CSS v4", "Recharts"],
     repoUrl: "https://github.com/ShaunDataAnalytics/sentineldesk-showcase",
     demoUrl: "https://sentineldesk-showcase.vercel.app",
@@ -348,13 +348,13 @@ SELECT * FROM standardized;`,
       "2nd Place Winner — GDG Cloud Boston × Northeastern AI Hackathon (Data & QA Engineering Lead)",
       "Calibrated Multilingual Classification: Type (0.894 Macro-F1), Priority (0.704 F1), and Queue routing",
       "Safety & Escalation Gates: <2ms Go PII tokenization, prompt-injection guardrails, and P1 outage burst detection",
-      "Zero-Hallucination Citation Validator rejecting any draft quoting unretrieved precedent ticket IDs",
+      "Citation-Gated Validator rejecting any draft quoting unretrieved precedent ticket IDs with extractive fallback",
     ],
     metrics: [
       { label: "Type Macro-F1", value: "0.894", change: "Holdout 8,034 tkts" },
       { label: "P1 Burst Recall", value: "87.0%", change: "93.4% Tuned" },
       { label: "Offline Inference", value: "9.0 ms", change: "p50 Latency" },
-      { label: "Citation Gate", value: "100%", change: "Zero Hallucination" },
+      { label: "Citation Gate", value: "Eval-Gated", change: "Extractive Fallback" },
     ],
     problemStatement:
       "Enterprise support operations face mounting backlogs of unstructured, multilingual incident tickets. Pure LLM wrappers hallucinate policies, leak PII into external model APIs, and miss coordinated P1 outage bursts. SentinelDesk enforces <2ms Go PII masking, calibrated hybrid routing, and deterministic citation validation.",
@@ -374,7 +374,7 @@ SELECT * FROM standardized;`,
       {
         decision: "Deterministic Citation Validator with Extractive Fallback instead of Prompt-Only Guardrails",
         why: "Prompt instructions alone still occasionally invented plausible-looking ticket IDs.",
-        result: "100% verified citations; any ungrounded ID automatically falls back to extractive precedent snippets.",
+        result: "Citation-gated drafts on the holdout eval; any ungrounded ticket ID falls back to extractive precedent snippets.",
       },
     ],
     phases: [
@@ -392,7 +392,7 @@ SELECT * FROM standardized;`,
       {
         phaseNumber: 2,
         phaseName: "Hierarchical Vector Retrieval & Grounding Validator",
-        objective: "Index historical knowledge base and enforce strict zero-hallucination citation checks on generated drafts.",
+        objective: "Index historical knowledge base and enforce strict citation-gated validation checks on generated drafts.",
         tech: ["Redis Vector Search", "Vertex AI / Gemini", "Pydantic", "Python"],
         deliverables: [
           "Implemented hierarchical two-stage KNN search in Redis (queue routing first, then intra-queue KNN).",
@@ -413,9 +413,9 @@ SELECT * FROM standardized;`,
       },
     ],
     keyResults: [
-      "Won 2nd Place at the GDG Cloud Boston × Northeastern Hackathon across production AI engineering tracks.",
-      "Achieved 0.894 Macro-F1 across 4 incident types and 87.0% recall on high-priority P1 incidents.",
-      "100% citation verification pass rate with zero ungrounded ticket IDs exposed to operators.",
+      "Won 2nd Place at the GDG Cloud Boston × Northeastern Hackathon with a shipped, eval-gated AI triage demo.",
+      "Achieved 0.894 Macro-F1 across 4 incident types and 87.0% recall on high-priority P1 incidents (8,034-ticket holdout).",
+      "Citation-gated validator rejected ungrounded ticket IDs on holdout eval, falling back to extractive precedent snippets.",
     ],
     codeSnippet: {
       language: "python",
@@ -425,7 +425,7 @@ SELECT * FROM standardized;`,
     cited_ids = set(re.findall(r"\\[(TKT-\\d+)\\]", draft))
     valid_ids = {p.ticket_id for p in retrieved_precedents}
 
-    # Zero-hallucination check: every citation must exist in retrieved evidence
+    # Citation-gate check: every citation must exist in retrieved evidence
     hallucinated = cited_ids - valid_ids
     if hallucinated:
         return ValidationResult(

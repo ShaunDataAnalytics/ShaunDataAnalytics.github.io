@@ -70,7 +70,9 @@ export default function ProjectSection({
             className="group inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-5 py-2.5 text-xs font-bold text-zinc-700 shadow-xs transition-all hover:border-cyan-500/50 hover:bg-zinc-50 hover:text-cyan-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-cyan-500/50 dark:hover:bg-zinc-800/80 dark:hover:text-cyan-400"
           >
             <span>
-              {expanded ? "Show Fewer Flagships" : `View ${remainingCount} More Projects`}
+              {expanded
+                ? "Show Fewer Flagships"
+                : `View ${remainingCount} More ${remainingCount === 1 ? "Project" : "Projects"}`}
             </span>
             {expanded ? (
               <ChevronUp size={15} className="transition-transform group-hover:-translate-y-0.5" />

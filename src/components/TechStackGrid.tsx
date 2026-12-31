@@ -8,7 +8,7 @@ const skillProofRows = [
     pillar: "Cloud Warehouses & Dimensional Modeling",
     icon: Database,
     accent: "text-indigo-600 dark:text-indigo-400",
-    skills: ["Snowflake", "BigQuery", "DuckDB", "Kimball Star Schema", "SCD Type 2"],
+    skills: ["Snowflake", "BigQuery", "Kimball Star Schema", "SCD Type 2", "Dual-Track Facts"],
     whereUsed: "NAAAP Boston (0→1 DW) & American Student Assistance",
     proofLink: "/projects/asa-snowflake-dbt",
     outcome: "ASA dashboards: 8–10 min → <15 sec. NAAAP: 12+ hrs/wk manual CSV ops reclaimed.",
@@ -23,22 +23,22 @@ const skillProofRows = [
     outcome: "Kafene CI/CD checks blocked 90% of corrupted records. NAAAP added DuckDB golden edge-case fixtures.",
   },
   {
-    pillar: "Orchestration, APIs & Analytics Delivery",
+    pillar: "Pipelines, APIs & BI Delivery",
     icon: Workflow,
     accent: "text-cyan-600 dark:text-cyan-400",
-    skills: ["Python", "Apache Airflow", "REST / Wix APIs", "Power BI / DAX", "Tableau / Looker Studio"],
+    skills: ["Python", "REST / Wix APIs", "Power BI", "Looker Studio", "Tableau"],
     whereUsed: "NAAAP Boston, ASA & Biogen",
     proofLink: "/#timeline",
     outcome: "Unified 10+ fragmented SaaS sources into governed executive dashboards and automated migrations (-50% manual effort).",
   },
   {
-    pillar: "Applied AI & Production Evaluation",
+    pillar: "Applied AI & Evaluation",
     icon: Cpu,
     accent: "text-amber-600 dark:text-amber-400",
     skills: ["Vertex AI / Gemini", "Redis Vector DB", "PyTorch / DistilBERT", "Go Gateway", "Citation Validation"],
-    whereUsed: "SentinelDesk AI (🏆 2nd Place · GDG Cloud Boston)",
+    whereUsed: "SentinelDesk AI (2nd Place · GDG Cloud Boston)",
     proofLink: "/projects/sentineldesk",
-    outcome: "0.894 Type Macro-F1, 87.0% P1 burst recall, <2ms Go PII sanitization, and 100% grounded citations.",
+    outcome: "0.894 Type Macro-F1, 87.0% P1 burst recall, <2ms Go PII sanitization, and citation-gated responses on 8,034-ticket holdout eval.",
   },
 ];
 
@@ -56,7 +56,7 @@ export default function TechStackGrid() {
           Skills, and Where I Used Them
         </h2>
         <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400 max-w-xl mx-auto">
-          Every tool below maps directly to a shipped production pipeline, warehouse, or audited case study.
+          Every tool below maps directly to a shipped warehouse, pipeline, or eval-scored demo.
         </p>
       </div>
 

@@ -6,6 +6,17 @@
 [build.environment]
   NODE_VERSION = "20"
 
+# Legacy case-study slug redirects
+[[redirects]]
+  from = "/projects/spatial-reasoning"
+  to = "/projects/spatial-metrics-audit"
+  status = 301
+
+[[redirects]]
+  from = "/projects/bilingual-voice-assistant"
+  to = "/projects/bilingual-neural-audiobook"
+  status = 301
+
 # Pretty URLs for static export
 [[headers]]
   for = "/*"

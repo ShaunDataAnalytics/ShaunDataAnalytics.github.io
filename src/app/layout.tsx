@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Shaun Lin | Data & Analytics Engineer · Applied AI Systems",
     description:
-      "0→1 Cloud Data Warehouses (Snowflake, BigQuery, dbt, Kimball) & Zero-Hallucination AI Incident Triage.",
+      "0→1 Cloud Data Warehouses (Snowflake, BigQuery, dbt, Kimball) & Citation-Gated AI Incident Triage.",
     images: ["/images/og-card.png"],
   },
 };

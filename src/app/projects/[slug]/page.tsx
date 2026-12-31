@@ -50,10 +50,10 @@ export default async function ProjectDetailPage({ params }: Props) {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50 pb-28">
+    <div className="min-h-screen overflow-x-hidden bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50 pb-28">
       <Navbar />
 
-      <main className="mx-auto max-w-5xl px-6 pt-10">
+      <main className="mx-auto max-w-5xl px-4 pt-10 sm:px-6">
         {/* Navigation Breadcrumb */}
         <Link
           href="/#projects"
@@ -70,7 +70,11 @@ export default async function ProjectDetailPage({ params }: Props) {
               {project.category}
             </span>
             <span className="rounded-full bg-zinc-200 px-3 py-1 text-xs font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
-              Production Engineering Case Study
+              {project.projectGroup === "data"
+                ? "Production Warehouse Case Study"
+                : project.slug === "sentineldesk"
+                ? "Shipped Hackathon Demo · Eval-Gated"
+                : "Interactive Engineering Case Study"}
             </span>
             {project.schemas && (
               <span className="rounded-full bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-600 dark:bg-indigo-400/10 dark:text-indigo-400 flex items-center gap-1">
@@ -387,7 +391,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         <section className="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-8 dark:bg-emerald-950/20">
           <h2 className="mb-4 text-xl font-bold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
             <CheckCircle2 className="text-emerald-500" size={20} />
-            Quantifiable Impact & Verified Outcomes
+            Measured Impact &amp; Eval Outcomes
           </h2>
           <ul className="space-y-3 text-sm text-zinc-700 dark:text-zinc-300">
             {project.keyResults.map((result, idx) => (
