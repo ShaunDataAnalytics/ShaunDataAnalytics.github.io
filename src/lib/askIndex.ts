@@ -145,10 +145,10 @@ export const CURATED_QA_INDEX: CuratedQA[] = [
     ],
   },
   {
-    id: "roles-and-sprints",
-    question: "Target roles and engagement types",
+    id: "target-roles",
+    question: "What roles are you targeting?",
     answer:
-      "Primarily targeting full-time Data Engineer, Analytics Engineer, and BI / Data Analytics Engineer roles. Selectively open to fixed-scope 2-week dbt/warehouse and KPI cleanup sprints for Seed to Series B teams.",
+      "Full-time Data Engineer, Analytics Engineer, and BI / Data Analytics Engineer roles where I can own cloud data warehouses (Snowflake, BigQuery), dbt dimensional models, and CI/CD data quality.",
     keywords: [
       "role",
       "roles",
@@ -160,6 +160,7 @@ export const CURATED_QA_INDEX: CuratedQA[] = [
       "compensation",
       "hiring",
       "open to",
+      "targeting",
     ],
     citations: [
       { label: "Hiring Manager FAQ", href: "/#faq" },

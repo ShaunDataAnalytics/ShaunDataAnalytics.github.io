@@ -21,8 +21,8 @@ const faqs = [
     a: "Shift-left governance: Open Data Contracts on raw sources, deterministic fallback rules with audit lineage flags, 8-row DuckDB golden edge-case test fixtures before PR merge, and automated two-way DataFrame-to-SQL distinct-key reconciliation.",
   },
   {
-    q: "Are you looking for full-time roles or short-term sprints?",
-    a: "Primarily targeting full-time Data Engineer, Analytics Engineer, and BI / Data Analytics Engineer roles. Selectively open to fixed-scope 2-week dbt/warehouse and KPI cleanup sprints for Seed to Series B teams.",
+    q: "What roles are you targeting?",
+    a: "Full-time Data Engineer, Analytics Engineer, and BI / Data Analytics Engineer roles where I can own cloud data warehouses (Snowflake, BigQuery), dbt dimensional models, and CI/CD data quality.",
   },
 ];
 
