@@ -6,6 +6,7 @@ import ThemeToggle from "./ThemeToggle";
 import { FileText, Github, Mail, Menu, Sparkles, X } from "lucide-react";
 
 const navLinks = [
+  { href: "/#bi-explorer", label: "Explorer" },
   { href: "/#data-projects", label: "Data Systems" },
   { href: "/#ai-projects", label: "AI Demos" },
   { href: "/#stack", label: "Stack" },
@@ -51,7 +52,7 @@ export default function Navbar() {
               <span>Download Resume</span>
             </a>
             <a
-              href="mailto:shouyuanlin@gmail.com?subject=Intro%20%E2%80%94%20Shaun%20Lin"
+              href="mailto:shouyuanlin@gmail.com?subject=Intro%20-%20Shaun%20Lin"
               className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3 py-1.5 text-xs font-bold text-white transition-colors hover:bg-cyan-600 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-cyan-400"
             >
               <Mail size={14} />
@@ -99,7 +100,7 @@ export default function Navbar() {
               Download Resume
             </a>
             <a
-              href="mailto:shouyuanlin@gmail.com?subject=Intro%20%E2%80%94%20Shaun%20Lin"
+              href="mailto:shouyuanlin@gmail.com?subject=Intro%20-%20Shaun%20Lin"
               className="rounded-lg px-3 py-2 text-sm font-semibold text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-800"
             >
               Contact

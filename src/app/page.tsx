@@ -1,4 +1,5 @@
 import Hero from "@/components/Hero";
+import BiExplorer from "@/components/BiExplorer";
 import Navbar from "@/components/Navbar";
 import TechStackGrid from "@/components/TechStackGrid";
 import CareerTimeline from "@/components/CareerTimeline";
@@ -43,7 +44,10 @@ export default async function Home() {
       <main className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
         <Hero />
 
-        {/* Proof-of-Work First: Flagship Projects Above the Fold */}
+        {/* Interactive Synthetic BI Explorer */}
+        <BiExplorer />
+
+        {/* Proof-of-Work First: Flagship Projects */}
         <div id="projects" className="scroll-mt-24" />
 
         {/* 1. FLAGSHIP DATA & ANALYTICS ENGINEERING */}
@@ -78,7 +82,16 @@ export default async function Home() {
         <RecruiterFaq />
       </main>
 
-      <footer className="border-t border-zinc-200 py-8 text-center text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+      <footer className="border-t border-zinc-200 px-4 py-8 text-center text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
+        <div className="mb-3 flex flex-wrap items-center justify-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
+            <span className="h-2 w-2 rounded-full bg-emerald-500" />
+            Available for FT DE / AE roles · US Remote or Boston Hybrid
+          </span>
+          <span className="rounded-full border border-zinc-200 bg-white px-3 py-1 font-mono text-[11px] font-semibold text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+            Updated Dec 30, 2026
+          </span>
+        </div>
         <p>© {new Date().getFullYear()} Shaun Lin • Quincy / Boston, MA (US Remote)</p>
         <p className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
           <a

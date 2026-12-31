@@ -110,7 +110,7 @@ const milestones: Milestone[] = [
     early: true,
     type: "edu",
     bullets: [
-      "Bachelor of Business Administration in Finance — financial modeling, business economics, and quantitative analysis."
+      "Bachelor of Business Administration in Finance: financial modeling, business economics, and quantitative analysis."
     ],
     skills: ["Finance", "Economics", "Quantitative Analysis"]
   }

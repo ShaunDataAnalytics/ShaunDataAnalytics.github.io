@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import { projects } from "@/data";
 import Navbar from "@/components/Navbar";
+import EvidenceBadge from "@/components/EvidenceBadge";
 
 export async function generateStaticParams() {
   return projects.map((p) => ({
@@ -66,15 +67,11 @@ export default async function ProjectDetailPage({ params }: Props) {
         {/* Hero Header */}
         <header className="mb-12">
           <div className="mb-4 flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-cyan-500/10 px-3.5 py-1 text-xs font-bold text-cyan-600 dark:bg-cyan-400/10 dark:text-cyan-400">
-              {project.category}
-            </span>
+            {project.evidenceLabels.map((lbl) => (
+              <EvidenceBadge key={lbl} label={lbl} />
+            ))}
             <span className="rounded-full bg-zinc-200 px-3 py-1 text-xs font-semibold text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
-              {project.projectGroup === "data"
-                ? "Production Warehouse Case Study"
-                : project.slug === "sentineldesk"
-                ? "Shipped Hackathon Demo · Eval-Gated"
-                : "Interactive Engineering Case Study"}
+              source: {project.kpiSource}
             </span>
             {project.schemas && (
               <span className="rounded-full bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-600 dark:bg-indigo-400/10 dark:text-indigo-400 flex items-center gap-1">

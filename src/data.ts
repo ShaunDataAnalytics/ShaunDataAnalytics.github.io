@@ -38,6 +38,8 @@ export type DesignTradeoff = {
   result: string;
 };
 
+export type EvidenceLabel = "LIVE DEMO" | "CASE STUDY" | "NO PUBLIC REPO" | "EVAL-SCORED";
+
 export type Project = {
   slug: string;
   title: string;
@@ -45,6 +47,8 @@ export type Project = {
   description: string;
   thumbnail?: string;
   badge?: string;
+  evidenceLabels: EvidenceLabel[];
+  kpiSource: string;
   tech: string[];
   repoUrl?: string;
   repoNote?: string;
@@ -76,6 +80,8 @@ export const projects: Project[] = [
       "Architected and led NAAAP Boston's first production cloud data stack from scratch, replacing fragile 196-column SaaS CSV exports with incremental BigQuery + dbt Kimball models, Open Data Contracts, and board-level retention/revenue dashboards.",
     thumbnail: "/images/naaap-dw-thumb.svg",
     badge: "0→1 Production DW",
+    evidenceLabels: ["CASE STUDY", "NO PUBLIC REPO"],
+    kpiSource: "volunteer warehouse",
     tech: ["BigQuery", "dbt", "Kimball Star Schema", "DuckDB", "Python", "Data Contracts", "Power BI", "Looker Studio"],
     repoNote: "Private production warehouse. Case study uses sanitized models, grain, and SQL.",
     category: "Data Analytics",
@@ -94,7 +100,7 @@ export const projects: Project[] = [
       { label: "PII Governance", value: "Zero Exposure", change: "Role-Gated Views" },
     ],
     problemStatement:
-      "As a 100% volunteer-run professional chapter, NAAAP Boston relied on manual 196-column Wix CSV exports with 46 horizontal renewal-cycle columns, legacy SilkStart backfills missing start dates, and drifting plan labels ('Volunteer' vs. 'Volunteer Membership'). Leadership had no trusted view of active headcount, first-year cohort retention, or upcoming renewals—spending 12+ hours weekly reconciling spreadsheets.",
+      "As a 100% volunteer-run professional chapter, NAAAP Boston relied on manual 196-column Wix CSV exports with 46 horizontal renewal-cycle columns, legacy SilkStart backfills missing start dates, and drifting plan labels ('Volunteer' vs. 'Volunteer Membership'). Leadership had no trusted view of active headcount, first-year cohort retention, or upcoming renewals, and spent 12+ hours weekly reconciling spreadsheets.",
     architectureFlow: [
       { step: "01", title: "Wix API & Raw Landing", tool: "Python / Scheduled ELT", description: "Extracts Wix Subscriptions, Contacts, Events & Orders incrementally into raw BigQuery tables." },
       { step: "02", title: "Staging & Unnesting", tool: "dbt Incremental Views", description: "Standardizes plan names, casts SAFE.PARSE_DATETIME strings, and unnests 46 cycle columns into ARRAY<STRUCT>." },
@@ -123,7 +129,7 @@ export const projects: Project[] = [
       {
         tableName: "fct_subscriptions",
         tableType: "Fact Table",
-        grain: "Accumulating snapshot — 1 row per subscription ID (latest lifecycle state)",
+        grain: "Accumulating snapshot: 1 row per subscription ID (latest lifecycle state)",
         columns: [
           { name: "subscription_sk", type: "STRING", keyType: "PK", description: "Surrogate key for subscription record" },
           { name: "contact_sk", type: "STRING", keyType: "FK", description: "FK to dim_contacts (SCD Type 2)" },
@@ -135,7 +141,7 @@ export const projects: Project[] = [
       {
         tableName: "fct_transaction",
         tableType: "Fact Table",
-        grain: "Transactional ledger — 1 row per billing cycle payment event",
+        grain: "Transactional ledger: 1 row per billing cycle payment event",
         columns: [
           { name: "cycle_event_sk", type: "STRING", keyType: "PK", description: "Unique payment cycle key" },
           { name: "subscription_sk", type: "STRING", keyType: "FK", description: "Parent subscription identifier" },
@@ -147,7 +153,7 @@ export const projects: Project[] = [
       {
         tableName: "dim_contacts",
         tableType: "Dimension Table",
-        grain: "SCD Type 2 — 1 row per member identity revision (PII isolated to restricted views)",
+        grain: "SCD Type 2: 1 row per member identity revision (PII isolated to restricted views)",
         columns: [
           { name: "contact_sk", type: "STRING", keyType: "PK", description: "Surrogate member key" },
           { name: "first_join_date", type: "DATE", description: "Unambiguous first cohort assignment date" },
@@ -207,7 +213,7 @@ export const projects: Project[] = [
     ],
     codeSnippet: {
       language: "sql",
-      title: "dbt Staging — Deterministic Start-Date Fallback & Plan Standardization",
+      title: "dbt Staging: Deterministic Start-Date Fallback & Plan Standardization",
       code: `WITH standardized AS (
   SELECT
     sub._id AS subscription_id,
@@ -245,6 +251,8 @@ SELECT * FROM standardized;`,
       "Re-architected ASA's Snowflake warehouse and dbt marts so executive dashboards moved from 8–10 minute waits to under 15 seconds, while column-level masking kept student PII out of analyst views.",
     thumbnail: "/images/asa-snowflake-thumb.svg",
     badge: "Paid Production AE",
+    evidenceLabels: ["CASE STUDY", "NO PUBLIC REPO"],
+    kpiSource: "employer case study",
     tech: ["Snowflake", "dbt", "SQL Optimization", "Tableau", "PII Masking", "Python", "ELT Pipelines"],
     repoNote: "Employer production warehouse. Architecture and outcomes below are from the live resume and ASA project record.",
     category: "Data Analytics",
@@ -338,6 +346,8 @@ SELECT * FROM standardized;`,
       "2nd Place winner at the GDG Cloud Boston × Northeastern Hackathon (shipped demo, eval-gated). Combines calibrated hybrid classifiers (DistilBERT + k-NN), Redis Vector precedent retrieval, Go PII sanitization, and citation validation across 28,600+ multilingual tickets.",
     thumbnail: "/images/sentineldesk-thumb.svg",
     badge: "2nd Place · GDG Cloud Boston",
+    evidenceLabels: ["LIVE DEMO", "CASE STUDY", "EVAL-SCORED"],
+    kpiSource: "hackathon eval",
     tech: ["Python", "Go Gateway", "Vertex AI", "Redis Vector DB", "React 19", "PyTorch", "Tailwind CSS v4", "Recharts"],
     repoUrl: "https://github.com/ShaunDataAnalytics/sentineldesk-showcase",
     demoUrl: "https://sentineldesk-showcase.vercel.app",
@@ -345,7 +355,7 @@ SELECT * FROM standardized;`,
     projectGroup: "ai",
     featured: true,
     quickHighlights: [
-      "2nd Place Winner — GDG Cloud Boston × Northeastern AI Hackathon (Data & QA Engineering Lead)",
+      "2nd Place Winner, GDG Cloud Boston × Northeastern AI Hackathon (Data & QA Engineering Lead)",
       "Calibrated Multilingual Classification: Type (0.894 Macro-F1), Priority (0.704 F1), and Queue routing",
       "Safety & Escalation Gates: <2ms Go PII tokenization, prompt-injection guardrails, and P1 outage burst detection",
       "Citation-Gated Validator rejecting any draft quoting unretrieved precedent ticket IDs with extractive fallback",
@@ -445,6 +455,8 @@ SELECT * FROM standardized;`,
       "Interactive spatial evaluation workbench auditing 1,100 indoor-localization item IDs across disconnected floorplan graph components. Proves that a 51.0% blended exact score hides 100% 1-hop accuracy on Types 0–1 alongside a 95.7%-miss breakdown in Type 2 (AUC 0.976 attribution).",
     thumbnail: "/images/spatial-metrics-thumb.svg",
     badge: "Interactive Graph Studio",
+    evidenceLabels: ["LIVE DEMO", "CASE STUDY", "EVAL-SCORED", "NO PUBLIC REPO"],
+    kpiSource: "eval workbench",
     tech: ["Python", "Graph BFS", "Statistical Testing", "HTML/SVG", "Data Quality", "Root-Cause Attribution"],
     repoNote: "Zero-dependency interactive workbench deployed directly on this portfolio. Launch Live Demo to inspect every ID.",
     demoUrl: "https://shaundataanalytics.github.io/demos/spatial-metrics-audit/",
@@ -464,7 +476,7 @@ SELECT * FROM standardized;`,
       { label: "Miss Share (Type 2)", value: "95.7%", change: "Single Class" },
     ],
     problemStatement:
-      "Blended ML evaluation metrics routinely mask catastrophic slice failures. Across 1,000 predictions and 1,000 ground-truth labels (1,100 unique item IDs, 900 paired), a headline 51.0% exact match (54.8% within 1 graph hop) looked like uniform model mediocrity—until stratified graph forensics proved Types 0 and 1 were nearly production-ready while Type 2 scattered guesses across 97 of 100 nodes.",
+      "Blended ML evaluation metrics routinely mask catastrophic slice failures. Across 1,000 predictions and 1,000 ground-truth labels (1,100 unique item IDs, 900 paired), a headline 51.0% exact match (54.8% within 1 graph hop) looked like uniform model mediocrity until stratified graph forensics proved Types 0 and 1 were nearly production-ready while Type 2 scattered guesses across 97 of 100 nodes.",
     architectureFlow: [
       { step: "01", title: "ID Join & Schema Check", tool: "Python / Set Audit", description: "Joins 1,000 predictions against 1,000 labels (900 paired, 100 pred-only, 100 label-only; 90.0% Detection F1, 0 serial conflicts)." },
       { step: "02", title: "Graph BFS & Component Map", tool: "Adjacency BFS", description: "Computes exact match, 1-hop neighbor slips, multi-hop tails, cross-island jumps, and off-graph coverage across 100 graph nodes." },
@@ -502,7 +514,7 @@ SELECT * FROM standardized;`,
         objective: "Measure exact, 1-hop, 2-hop, and cross-island failures across item types and verify statistical robustness.",
         tech: ["Graph BFS", "Chi-Square", "ROC-AUC", "Null Controls"],
         deliverables: [
-          "Proved Types 0–1 achieve 100% 1-hop accuracy while Type 2 scores 1.4% exact / 4.9% 1-hop—20.3 points below a single constant-hub guess.",
+          "Proved Types 0–1 achieve 100% 1-hop accuracy while Type 2 scores 1.4% exact / 4.9% 1-hop, which is 20.3 points below a single constant-hub guess.",
           "Demonstrated relaxing tolerance from 1 hop to 2 hops adds only +0.67 pp because Type 2 guesses jump across disconnected graph components.",
           "Verified zero leakage or drift across row order, serial number, and node degree null controls.",
         ],
@@ -525,7 +537,7 @@ SELECT * FROM standardized;`,
     ],
     codeSnippet: {
       language: "python",
-      title: "Stratified Graph Evaluation — Separating Detection F1 from Conditional 1-Hop Accuracy",
+      title: "Stratified Graph Evaluation: Separating Detection F1 from Conditional 1-Hop Accuracy",
       code: `def evaluate_spatial_slice(preds: dict[str, str], labels: dict[str, str], adj: dict[str, set[str]]):
     paired_ids = preds.keys() & labels.keys()
     detection_f1 = (2 * len(paired_ids)) / (len(preds) + len(labels))
@@ -552,6 +564,8 @@ SELECT * FROM standardized;`,
       "Audio-first active-recall workbench converting technical Markdown and EPUB texts into bilingual neural speech streams (Edge-TTS + ffmpeg) paired with sub-15ms karaoke sentence highlighting and 60-second Feynman oral drill recording.",
     thumbnail: "/images/speechify-thumb.svg",
     badge: "Offline-First Audio Lab",
+    evidenceLabels: ["LIVE DEMO", "CASE STUDY", "NO PUBLIC REPO"],
+    kpiSource: "static studio",
     tech: ["Python", "Edge-TTS", "Web Audio API", "JavaScript", "ffmpeg", "Active Recall"],
     repoNote: "Static studio shipped with the portfolio. Open the live demo for the working player.",
     demoUrl: "https://shaundataanalytics.netlify.app/demos/speechify-socratic/",

@@ -14,15 +14,15 @@ const faqs = [
   },
   {
     q: "What is your core data and analytics stack?",
-    a: "Snowflake, BigQuery, dbt Core/Cloud, Kimball dimensional modeling (Star Schema, SCD Type 2, Dual-Track Facts), Python, DuckDB, Power BI, Looker Studio, Tableau, SQL performance tuning, and GitHub CI/CD data quality tests—plus Vertex AI, Redis Vector, and Go for applied AI demos.",
+    a: "Snowflake, BigQuery, dbt Core/Cloud, Kimball dimensional modeling (Star Schema, SCD Type 2, Dual-Track Facts), Python, DuckDB, Power BI, Looker Studio, Tableau, SQL performance tuning, and GitHub CI/CD data quality tests, plus Vertex AI, Redis Vector, and Go for applied AI demos.",
   },
   {
     q: "How do you prevent broken data from silently reaching executive dashboards?",
-    a: "Shift-left governance: Open Data Contracts on raw sources, deterministic fallback rules with audit lineage flags, 8-row DuckDB golden edge-case test fixtures before PR merge, and automated two-way DataFrame↔SQL distinct-key reconciliation.",
+    a: "Shift-left governance: Open Data Contracts on raw sources, deterministic fallback rules with audit lineage flags, 8-row DuckDB golden edge-case test fixtures before PR merge, and automated two-way DataFrame-to-SQL distinct-key reconciliation.",
   },
   {
     q: "Are you looking for full-time roles or short-term sprints?",
-    a: "Primarily targeting full-time Data Engineer, Analytics Engineer, and BI / Data Analytics Engineer roles—and selectively open to fixed-scope 2-week dbt/warehouse & KPI cleanup sprints for Seed–Series B teams.",
+    a: "Primarily targeting full-time Data Engineer, Analytics Engineer, and BI / Data Analytics Engineer roles. Selectively open to fixed-scope 2-week dbt/warehouse and KPI cleanup sprints for Seed to Series B teams.",
   },
 ];
 
